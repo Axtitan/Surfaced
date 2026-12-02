@@ -14,6 +14,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "ext:build": "node scripts/build-extension.mjs",
+    "ext:assets": "node scripts/store-assets.mjs",
     "smoke": "node scripts/smoke.mjs",
     "eval:judge": "vitest run --config vitest.eval.config.mts",
     "eval:judge:import": "node scripts/eval-judge-import.mjs"
