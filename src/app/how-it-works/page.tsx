@@ -6,7 +6,7 @@ import { CATALOG_LINE, FAQ, STEPS } from "@/content/marketing";
 
 export const metadata: Metadata = {
   title: "How it works",
-  description: "How Surfaced checks whether AI assistants recommend your business, scores the answers, and ranks the places to get listed.",
+  description: "How Saidlark checks whether AI assistants recommend your business, scores the answers, and ranks the places to get listed.",
   alternates: { canonical: "/how-it-works" },
 };
 
@@ -14,7 +14,7 @@ export default function HowItWorks() {
   return (
     <SitePage>
       <JsonLd data={{ "@graph": [faqLd(FAQ), breadcrumbLd([{ path: "/", name: "Home" }, { path: "/how-it-works", name: "How it works" }])] }} />
-      <PageHead eyebrow="How it works" title="How does Surfaced check what AI says about you?"
+      <PageHead eyebrow="How it works" title="How does Saidlark check what AI says about you?"
         lead="It asks the AI assistants the questions your buyers ask, checks each answer for your name, and turns the sites the AIs quote into a ranked list of places to get listed." />
 
       <section className="mx-auto max-w-4xl px-5 sm:px-8">
@@ -35,8 +35,8 @@ export default function HowItWorks() {
         <p>It also runs readiness checks: whether robots.txt lets the AI crawlers in, whether the page has server-rendered text, a description, structured data and an llms.txt file. You can run that part on its own with the <Link href="/tools/ai-crawler-check">free AI crawler check</Link>.</p>
 
         <h2>2. Asking the AIs</h2>
-        <p><strong>Free mode.</strong> Surfaced opens each question in ChatGPT, Claude, Gemini or DeepSeek in your own account (free accounts work). You paste the answer back, or capture it with the browser extension. Nothing is sent to the AI providers by us.</p>
-        <p><strong>Automatic mode</strong> (planned for paid plans). Surfaced asks the AI services directly, with web search on, and asks each question more than once, because answers vary from run to run.</p>
+        <p><strong>Free mode.</strong> Saidlark opens each question in ChatGPT, Claude, Gemini or DeepSeek in your own account (free accounts work). You paste the answer back, or capture it with the browser extension. Nothing is sent to the AI providers by us.</p>
+        <p><strong>Automatic mode</strong> (planned for paid plans). Saidlark asks the AI services directly, with web search on, and asks each question more than once, because answers vary from run to run.</p>
 
         <h2>3. Checking each answer</h2>
         <p>Each answer is checked for your name and the other names you gave (with accents and different scripts handled). For each one you see:</p>
@@ -49,10 +49,10 @@ export default function HowItWorks() {
         <p>Your score is the share of answers that name you. Competitor share of voice shows how often each name appears across all answers.</p>
 
         <h2>4. Getting listed where AIs look</h2>
-        <p>{CATALOG_LINE} Places the AIs actually cited in your answers go to the top, then places that fit your kind of business. Surfaced writes a listing kit (tagline, short and long description, keywords) once, and the browser extension fills each submission form from it. You check every field and press submit yourself. A tracker keeps your progress.</p>
+        <p>{CATALOG_LINE} Places the AIs actually cited in your answers go to the top, then places that fit your kind of business. Saidlark writes a listing kit (tagline, short and long description, keywords) once, and the browser extension fills each submission form from it. You check every field and press submit yourself. A tracker keeps your progress.</p>
 
         <h2>5. Fixing your own site</h2>
-        <p>Surfaced suggests site fixes that help AIs read you: allowing AI crawlers, adding an llms.txt file and adding structured data. The <Link href="/tools/llms-txt-generator">llms.txt generator</Link> and <Link href="/tools/json-ld-generator">JSON-LD generator</Link> are free.</p>
+        <p>Saidlark suggests site fixes that help AIs read you: allowing AI crawlers, adding an llms.txt file and adding structured data. The <Link href="/tools/llms-txt-generator">llms.txt generator</Link> and <Link href="/tools/json-ld-generator">JSON-LD generator</Link> are free.</p>
 
         <h2>How is this different from SEO?</h2>
         <p>SEO is about ranking in a list of links; AI visibility is about being named in the one answer an assistant writes. The work overlaps, but the measure and the places that matter most are different.</p>

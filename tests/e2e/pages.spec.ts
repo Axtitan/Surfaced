@@ -35,7 +35,7 @@ test("unknown pages are a 404 with a way home", async ({ page }) => {
 test("robots, sitemap and llms.txt are served", async ({ request }) => {
   expect(await (await request.get("/robots.txt")).text()).toMatch(/Disallow: \/app/);
   expect(await (await request.get("/sitemap.xml")).text()).toContain("/directories/");
-  expect(await (await request.get("/llms.txt")).text()).toMatch(/^# Surfaced/);
+  expect(await (await request.get("/llms.txt")).text()).toMatch(/^# Saidlark/);
 });
 
 test("the free crawler check reports problems in words, not only colour", async ({ page }) => {

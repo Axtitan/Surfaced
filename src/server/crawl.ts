@@ -12,7 +12,9 @@ import type { CitedPage, LinkKind, ListingCheck } from "@/lib/types";
    Caches live in this server instance's memory. They are a courtesy to the sites we read, not a guarantee: a durable
    30-day cache comes with the database. */
 
-export const BOT_TOKEN = "SurfacedBot";
+export const BOT_TOKEN = "SaidlarkBot";
+/** The name the reader had before the rename. robots.txt rules written for it are still obeyed. */
+export const LEGACY_BOT_TOKEN = "SurfacedBot";
 const DAY = 86_400_000;
 const POLITE_MS = 1000;
 const SITES_AT_ONCE = 4;
@@ -96,9 +98,9 @@ export type ReadResult =
 /** Fetches one page under the crawler rules: deny-list, then robots.txt for the exact path, then the page. */
 export async function politeRead(url: string, deps: CrawlDeps = realDeps): Promise<ReadResult> {
   const u = new URL(url);
-  if (deniedHost(u.hostname)) return { ok: false, status: "blocked", note: "This site asked not to be read by Surfaced." };
+  if (deniedHost(u.hostname)) return { ok: false, status: "blocked", note: "This site asked not to be read by Saidlark." };
   const robots = await robotsFor(u.origin, deps);
-  if (!robotsAllows(robots, BOT_TOKEN, `${u.pathname}${u.search}`)) return { ok: false, status: "blocked", note: "The site's robots.txt asks crawlers not to read this page." };
+  if (![BOT_TOKEN, LEGACY_BOT_TOKEN].every((t) => robotsAllows(robots, t, `${u.pathname}${u.search}`))) return { ok: false, status: "blocked", note: "The site's robots.txt asks crawlers not to read this page." };
   await deps.sleep(POLITE_MS);
   try {
     const r = await deps.fetch(url, { maxBytes: 1_000_000, timeoutMs: 8000 });

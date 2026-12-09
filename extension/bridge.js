@@ -1,4 +1,4 @@
-// Runs only on the Surfaced app. Receives the listing kit from the page and stores it for the popup.
+// Runs only on the Saidlark app. Receives the listing kit from the page and stores it for the popup.
 // The origins below are the only ones trusted (F-03). The development build lists localhost; the production build is
 // made by `npm run ext:build -- https://your-app.example` and lists exactly that origin.
 (() => {

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-/* Turns a Surfaced export (Settings → "Export all checks") into unlabelled judge-eval cases.
+/* Turns a Saidlark export (Settings → "Export all checks") into unlabelled judge-eval cases.
 
-   npm run eval:judge:import -- surfaced-checks-2026-11-17.json
+   npm run eval:judge:import -- saidlark-checks-2026-11-17.json
 
    Writes evals/judge/private/pasted-<date>.json, which git ignores: real answers can hold other people's text and your
    customers' names, so they stay on this machine. Each case starts with "mentioned": null. Label it by reading the
@@ -34,7 +34,7 @@ for (const p of projects) {
 }
 
 if (!cases.length) {
-  console.error("No answers found in that file. Is it a Surfaced export?");
+  console.error("No answers found in that file. Is it a Saidlark export?");
   process.exit(1);
 }
 const dir = join(process.cwd(), "evals", "judge", "private");

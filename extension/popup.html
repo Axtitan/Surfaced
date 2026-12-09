@@ -3,36 +3,38 @@
 <head>
 <meta charset="utf-8">
 <style>
-  body { width: 300px; margin: 0; padding: 14px; font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: #14161a; }
+  :root { color-scheme: light dark; --bg: #fff; --ink: #0b0a0c; --muted: #66626b; --line: #e8e5ea; --brand: #7050df; --good: #0f7a48; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #050505; --ink: #eeefef; --muted: #9a9a9e; --line: #222; --brand: #8b7cf6; --good: #3fb950; } }
+  body { width: 300px; margin: 0; padding: 14px; font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
   h1 { font-size: 15px; margin: 0 0 4px; }
   h2 { font-size: 13px; margin: 12px 0 2px; }
-  p { margin: 6px 0; color: #5d6470; }
-  button { width: 100%; padding: 9px; border: 0; border-radius: 9px; background: #14161a; color: #fff; font-weight: 600; cursor: pointer; margin-top: 8px; }
+  p { margin: 6px 0; color: var(--muted); }
+  button { width: 100%; padding: 9px; border: 0; border-radius: 9px; background: var(--ink); color: var(--bg); font-weight: 600; cursor: pointer; margin-top: 8px; }
   button:disabled { opacity: .5; cursor: default; }
-  .fields { margin-top: 10px; border-top: 1px solid #e3e5e9; padding-top: 8px; }
+  .fields { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
   .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 3px 0; }
   .row span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .row a { color: #3b5bfd; cursor: pointer; flex-shrink: 0; }
-  .ok { font-weight: 600; color: #138a52; }
+  .row a { color: var(--brand); cursor: pointer; flex-shrink: 0; }
+  .ok { font-weight: 600; color: var(--good); }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
-  <h1>Surfaced</h1>
+  <h1>Saidlark</h1>
 
   <section id="capture" hidden>
-    <h2>Send this answer to Surfaced</h2>
+    <h2>Send this answer to Saidlark</h2>
     <p>Takes the AI's latest answer (or the text you've selected) with its links. It appears in your open check for you to review and save.</p>
-    <button id="grab">Send answer to Surfaced</button>
+    <button id="grab">Send answer to Saidlark</button>
     <p id="capstatus" class="ok" role="status"></p>
   </section>
 
   <section id="kitsection">
     <h2>Fill a submission form</h2>
-    <p id="who">No listing kit yet. Open Surfaced and click “Send kit to the extension”.</p>
+    <p id="who">No listing kit yet. Open Saidlark and click “Send kit to the extension”.</p>
     <button id="fill" disabled>Fill this page</button>
     <p id="status" class="ok" role="status"></p>
-    <p>Check every field before you submit. Surfaced never submits forms for you.</p>
+    <p>Check every field before you submit. Saidlark never submits forms for you.</p>
     <div class="fields" id="fields"></div>
   </section>
   <script src="popup.js"></script>

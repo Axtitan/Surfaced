@@ -15,7 +15,7 @@ export default function Agencies() {
     <SitePage>
       <JsonLd data={breadcrumbLd([{ path: "/", name: "Home" }, { path: "/for/agencies", name: "For agencies" }])} />
       <PageHead eyebrow="For agencies and freelancers" title="Can I offer AI visibility to my clients?"
-        lead="Yes. Surfaced shows a client, answer by answer, whether AI assistants name them or a competitor, and gives you a ranked list of listings to fix it. You can use free mode for client audits today." />
+        lead="Yes. Saidlark shows a client, answer by answer, whether AI assistants name them or a competitor, and gives you a ranked list of listings to fix it. You can use free mode for client audits today." />
       <article className="prose-page mx-auto max-w-3xl px-5 pb-16 sm:px-8">
         <h2>What you can do today, free</h2>
         <ul>

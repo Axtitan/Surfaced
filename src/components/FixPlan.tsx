@@ -51,7 +51,7 @@ function SiteKit({ d, kit, id, onSend }: { d: PlannedDestination; kit: Kit; id: 
               <span className="label">{f.label}{f.max ? <span className={over ? "text-bad" : ""}> ({f.text.length}/{f.max})</span> : null}</span>
               <Copy text={f.text} />
             </div>
-            <p className={`whitespace-pre-wrap break-words rounded-lg border border-line bg-white p-2 text-sm ${f.area ? "" : "font-medium"}`}>{f.text || <span className="text-muted">Empty: fill it in your kit above.</span>}</p>
+            <p className={`whitespace-pre-wrap break-words rounded-lg border border-line bg-surface p-2 text-sm ${f.area ? "" : "font-medium"}`}>{f.text || <span className="text-muted">Empty: fill it in your kit above.</span>}</p>
           </div>
         );
       })}
@@ -105,7 +105,7 @@ export default function FixPlan({ analysis, summary, section }: { analysis: Anal
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [citedKey, p.kind, p.categories.join(), p.category, retry]);
 
-  // The Surfaced browser extension announces itself and confirms when it has the kit.
+  // The Saidlark browser extension announces itself and confirms when it has the kit.
   useEffect(() => {
     const on = (e: MessageEvent) => {
       if (e.source !== window || e.origin !== window.location.origin || e.data?.source !== "surfaced-ext") return;
@@ -163,7 +163,7 @@ export default function FixPlan({ analysis, summary, section }: { analysis: Anal
 
       <div className="space-y-4">
         <h3 className="font-semibold">Your listing kit</h3>
-        <p className="text-sm text-muted">Write it once and use it everywhere. With the Surfaced browser extension, one click fills each submission form; you check it and press submit.</p>
+        <p className="text-sm text-muted">Write it once and use it everywhere. With the Saidlark browser extension, one click fills each submission form; you check it and press submit.</p>
         <div className="grid gap-4 sm:grid-cols-2">
           {field("name", "Product name")}
           {field("url", "Website")}
@@ -183,7 +183,7 @@ export default function FixPlan({ analysis, summary, section }: { analysis: Anal
           <button type="button" className="btn btn-primary !py-1.5 !text-sm" onClick={() => window.postMessage({ source: "surfaced-app", type: "kit", kit }, window.location.origin)}>
             {ext === "sent" ? "Kit sent to the extension ✓" : "Send kit to the extension"}
           </button>
-          <span className="text-xs text-muted">{ext === "unknown" ? "Extension not detected. Install it from the extension folder to fill forms in one click." : ext === "ready" ? "Extension detected." : "Open a submission page and click the Surfaced icon, then Fill this page."}</span>
+          <span className="text-xs text-muted">{ext === "unknown" ? "Extension not detected. Install it from the extension folder to fill forms in one click." : ext === "ready" ? "Extension detected." : "Open a submission page and click the Saidlark icon, then Fill this page."}</span>
         </div>
       </div>
 
@@ -199,7 +199,7 @@ export default function FixPlan({ analysis, summary, section }: { analysis: Anal
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {GROUPS.map((g) => (
-            <button key={g.id} type="button" onClick={() => setGroup(g.id)} className={`chip !px-3 !py-1.5 !text-sm ${group === g.id ? "!bg-ink !text-white" : ""}`}>{g.label}</button>
+            <button key={g.id} type="button" onClick={() => setGroup(g.id)} className={`chip !px-3 !py-1.5 !text-sm ${group === g.id ? "!bg-ink !text-bg" : ""}`}>{g.label}</button>
           ))}
           <label className="ml-auto flex items-center gap-2 text-sm"><input type="checkbox" checked={freeOnly} onChange={(e) => setFreeOnly(e.target.checked)} />Free only</label>
         </div>
@@ -225,7 +225,7 @@ export default function FixPlan({ analysis, summary, section }: { analysis: Anal
                   <span className="chip">{TYPE_LABEL[d.type] ?? d.type}</span>
                   {d.dr != null && <span className="chip">DR {d.dr}</span>}
                   <span className={`chip ${d.pricing === "free" ? "!bg-emerald-50 !text-good" : d.pricing === "paid" ? "!bg-amber-50 !text-warn" : ""}`}>{d.pricing === "unknown" ? "price unknown" : d.pricing}</span>
-                  {d.citedByAI > 0 && <span className="chip !bg-ink !text-white">AI cites this</span>}
+                  {d.citedByAI > 0 && <span className="chip !bg-ink !text-bg">AI cites this</span>}
                 </div>
                 <p className="mt-1 truncate text-sm text-muted">{d.reasons.filter((r) => !/^DR|^Free$/.test(r)).join(" · ") || d.description}</p>
                 <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -269,7 +269,7 @@ export default function FixPlan({ analysis, summary, section }: { analysis: Anal
         <ul className="space-y-2">
           {analysis.checks.map((c) => (
             <li key={c.id} className="flex gap-3 text-sm">
-              <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-xs font-bold text-white ${c.status === "pass" ? "bg-good" : c.status === "warn" ? "bg-warn" : "bg-bad"}`}>{c.status === "pass" ? "✓" : c.status === "warn" ? "!" : "×"}</span>
+              <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-xs font-bold text-bg ${c.status === "pass" ? "bg-good" : c.status === "warn" ? "bg-warn" : "bg-bad"}`}>{c.status === "pass" ? "✓" : c.status === "warn" ? "!" : "×"}</span>
               <div><span className="font-semibold">{c.label}.</span> <span className="text-muted">{c.detail}</span>{c.fix && <div className="mt-0.5">{c.fix}</div>}</div>
             </li>
           ))}
@@ -279,7 +279,7 @@ export default function FixPlan({ analysis, summary, section }: { analysis: Anal
             {[{ t: "llms.txt", body: llms, file: "llms.txt", note: "Upload to your site root." }, { t: "JSON-LD", body: ld, file: "structured-data.html", note: "Paste into your homepage <head>." }].map((x) => (
               <div key={x.t} className="min-w-0 space-y-2">
                 <div className="flex items-center justify-between"><span className="label">{x.t}</span><span className="flex gap-2"><Copy text={x.body} /><button type="button" className="btn btn-ghost !px-2.5 !py-1 !text-xs" onClick={() => download(x.file, x.body)}>Download</button></span></div>
-                <pre className="max-h-56 overflow-auto rounded-lg bg-ink p-3 text-xs text-white">{x.body}</pre>
+                <pre className="max-h-56 overflow-auto rounded-lg bg-panel p-3 text-xs text-on-panel">{x.body}</pre>
                 <p className="text-xs text-muted">{x.note} Check the facts before publishing.</p>
               </div>
             ))}

@@ -14,8 +14,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const NAME = "Surfaced";
-const INK = "#14161a", MUTED = "#5d6470", PAPER = "#f7f7f5", LINE = "#e3e5e9";
+const NAME = "Saidlark";
+const INK = "#0b0a0c", MUTED = "#66626b", PAPER = "#faf8fa", LINE = "#e8e5ea";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const iconsDir = join(root, "extension", "icons");
@@ -54,8 +54,8 @@ const ANSWER = {
   links: [{ url: "https://tallybook.example/features", title: "Features" }],
 };
 
-const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">`;
-const BASE = `*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:${INK};-webkit-font-smoothing:antialiased}.display{font-family:Fraunces,Georgia,serif;font-variation-settings:"opsz" 96;font-weight:500;letter-spacing:-.025em}`;
+const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">`;
+const BASE = `*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:${INK};-webkit-font-smoothing:antialiased}.display{font-family:"STIX Two Text",Georgia,serif;font-weight:400;letter-spacing:-.03em}`;
 
 const formPage = `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>${BASE}
 body{background:#fff;padding:28px 32px;font-size:14px}
@@ -130,9 +130,9 @@ ${frame}
 </body></html>`;
 
 const tilePage = ({ w, h, big }) => `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>${BASE}${FRAME_CSS}
-body{width:${w}px;height:${h}px;overflow:hidden;background:${INK};color:#fff;display:flex;align-items:center;${big ? "justify-content:space-between;padding:0 96px" : "padding:0 40px"}}
+body{width:${w}px;height:${h}px;overflow:hidden;background:radial-gradient(70% 90% at 30% 100%,#15252b 0%,#000 70%);color:#eeefef;display:flex;align-items:center;${big ? "justify-content:space-between;padding:0 96px" : "padding:0 40px"}}
 .name{font-size:${big ? 76 : 46}px;line-height:1;margin:${big ? 18 : 10}px 0 ${big ? 18 : 12}px}
-.sub{font-size:${big ? 24 : 16}px;line-height:1.4;color:#c4c9d1;max-width:${big ? 520 : 330}px}
+.sub{font-size:${big ? 24 : 16}px;line-height:1.4;color:#9a9a9e;max-width:${big ? 520 : 330}px}
 ${big ? "#popup{position:static;width:328px;height:300px;box-shadow:0 30px 60px -10px rgba(0,0,0,.6)}" : ""}
 </style></head><body>
 <div>${glyph(big ? 96 : 58)}<div class="name display">${NAME}</div><div class="sub">Fill listing forms from your kit and send AI answers to your check.</div></div>
@@ -154,7 +154,7 @@ if (location.href.endsWith("popup.html")) {
 
 // Installed Chrome locally (as the e2e tests do), Playwright's own Chromium in CI.
 const browser = await chromium.launch({ channel: process.env.CI ? undefined : "chrome" });
-const tmp = await mkdtemp(join(tmpdir(), "surfaced-store-"));
+const tmp = await mkdtemp(join(tmpdir(), "saidlark-store-"));
 const fileOf = async (name, html) => { const p = join(tmp, name); await writeFile(p, html); return pathToFileURL(p).href; };
 const frameBy = (page, part) => page.frames().find((f) => f.url().includes(part));
 const fitPopup = async (page, popup) => {

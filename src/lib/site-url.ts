@@ -6,7 +6,7 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const BRAND = {
-  name: "Surfaced",
+  name: "Saidlark",
   oneLine: "Checks whether ChatGPT, Claude, Gemini and DeepSeek recommend your business, then gets you listed on the sites they read.",
   category: "AI visibility checker",
 };

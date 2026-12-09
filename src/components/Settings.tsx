@@ -42,14 +42,14 @@ export default function Settings() {
   function download() {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(exportAll(), null, 2)], { type: "application/json" }));
-    a.download = `surfaced-checks-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `saidlark-checks-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
   function wipe() {
     const n = listProjects().length;
-    if (!confirm(`Delete all Surfaced data in this browser? This removes ${n} check${n === 1 ? "" : "s"}, every saved answer and your submission progress. It can't be undone. Export first if you want a copy.`)) return;
+    if (!confirm(`Delete all Saidlark data in this browser? This removes ${n} check${n === 1 ? "" : "s"}, every saved answer and your submission progress. It can't be undone. Export first if you want a copy.`)) return;
     clearAll();
     setCleared(true);
   }
@@ -97,7 +97,7 @@ export default function Settings() {
           <button type="button" className="btn btn-ghost" onClick={download}>Export all checks (JSON)</button>
           <button type="button" className="btn btn-ghost !text-bad" onClick={wipe}>Delete all data in this browser</button>
         </div>
-        <p className="mt-3 text-sm" role="status">{cleared ? "All Surfaced data in this browser was deleted." : ""}</p>
+        <p className="mt-3 text-sm" role="status">{cleared ? "All Saidlark data in this browser was deleted." : ""}</p>
       </section>
     </div>
   );

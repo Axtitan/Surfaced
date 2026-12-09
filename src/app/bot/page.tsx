@@ -3,18 +3,18 @@ import { PageHead, SitePage } from "@/components/site/SiteChrome";
 import { CONTACT } from "@/lib/site-url";
 
 export const metadata: Metadata = {
-  title: "SurfacedBot",
-  description: "What SurfacedBot reads, how often, and how to stop it.",
+  title: "SaidlarkBot",
+  description: "What SaidlarkBot reads, how often, and how to stop it.",
   alternates: { canonical: "/bot" },
 };
 
-/* The page our user agent points to (§12.8 rule 6), so a site owner who sees SurfacedBot in their logs can find out
+/* The page our user agent points to (§12.8 rule 6), so a site owner who sees SaidlarkBot in their logs can find out
    what it is and how to block it. */
 export default function Bot() {
   return (
     <SitePage>
-      <PageHead eyebrow="For site owners" title="SurfacedBot"
-        lead="SurfacedBot is how Surfaced reads web pages. It only fetches a page when a Surfaced user asks it to, and it obeys robots.txt." />
+      <PageHead eyebrow="For site owners" title="SaidlarkBot"
+        lead="SaidlarkBot is how Saidlark reads web pages. It only fetches a page when a Saidlark user asks it to, and it obeys robots.txt." />
       <div className="prose-page mx-auto max-w-3xl px-5 pb-20 sm:px-8">
         <h2>What it reads</h2>
         <ul>
@@ -28,12 +28,13 @@ export default function Bot() {
         <p>One request at a time to any site, with at least a second between requests. Results for a cited page are reused for up to 30 days.</p>
 
         <h2>How to stop it</h2>
-        <p>Add this to your robots.txt. SurfacedBot checks it before reading any page other than robots.txt itself:</p>
-        <pre><code>User-agent: SurfacedBot{"\n"}Disallow: /</code></pre>
+        <p>Add this to your robots.txt. SaidlarkBot checks it before reading any page other than robots.txt itself:</p>
+        <pre><code>User-agent: SaidlarkBot{"\n"}Disallow: /</code></pre>
+        <p>SaidlarkBot was called SurfacedBot before the rename, and rules written for that name still apply.</p>
         <p>A site check a user runs on their own site still reads its homepage, robots.txt, llms.txt and sitemap, because they asked to check their own site.</p>
 
         <h2>How to recognise it</h2>
-        <p>The user agent contains <code>SurfacedBot</code> and a link to this page.{CONTACT.support ? <> To ask for your site to be excluded entirely, write to <a href={`mailto:${CONTACT.support}`}>{CONTACT.support}</a>.</> : null}</p>
+        <p>The user agent contains <code>SaidlarkBot</code> and a link to this page.{CONTACT.support ? <> To ask for your site to be excluded entirely, write to <a href={`mailto:${CONTACT.support}`}>{CONTACT.support}</a>.</> : null}</p>
       </div>
     </SitePage>
   );

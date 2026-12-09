@@ -165,7 +165,7 @@ export default function ProjectView({ id }: { id: string }) {
 
   const modeCard = (m: AnswerMode, title: string, body: string, badge: string) => (
     <button type="button" disabled={running} onClick={() => update({ mode: m })} aria-pressed={project.mode === m}
-      className={`rounded-2xl border p-5 text-left transition ${project.mode === m ? "border-ink bg-white shadow-[0_0_0_1px_var(--color-ink)]" : "border-line bg-white hover:border-[#c9cdd4]"} disabled:cursor-not-allowed disabled:opacity-50`}>
+      className={`rounded-2xl border p-5 text-left transition ${project.mode === m ? "border-ink bg-surface shadow-[0_0_0_1px_var(--color-ink)]" : "border-line bg-surface hover:border-strong"} disabled:cursor-not-allowed disabled:opacity-50`}>
       <div className="flex items-center justify-between gap-3">
         <span className="font-semibold">{title}</span>
         <span className={`chip ${m === "paste" ? "!bg-sky-50 !text-sky-800" : m === "estimate" ? "!bg-amber-50 !text-warn" : ""}`}>{badge}</span>
@@ -196,7 +196,7 @@ export default function ProjectView({ id }: { id: string }) {
       {project.rechecked && (
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-paper px-4 py-3 text-sm" role="status">
           <p>
-            Surfaced now matches names more carefully, so it checked your {project.rechecked.answers} saved answer{project.rechecked.answers === 1 ? "" : "s"} again.{" "}
+            Saidlark now matches names more carefully, so it checked your {project.rechecked.answers} saved answer{project.rechecked.answers === 1 ? "" : "s"} again.{" "}
             {project.rechecked.changed} verdict{project.rechecked.changed === 1 ? "" : "s"} changed: your name no longer counts where it&apos;s used as an ordinary word. Your score is up to date.
           </p>
           <button type="button" className="btn btn-ghost !px-3 !py-1 !text-xs" onClick={() => update({ rechecked: undefined })}>Dismiss</button>
@@ -216,7 +216,7 @@ export default function ProjectView({ id }: { id: string }) {
           <Link href={`/app/new?url=${encodeURIComponent(p.url)}&reread=1`} className="btn btn-ghost" aria-disabled={running} onClick={(e) => running && e.preventDefault()}>Re-read website</Link>
         </div>
       </div>
-      <p className="print-only mt-2 text-xs text-muted">Surfaced report · {TABS.find((t) => t.id === tab)?.label} · {p.domain} · {new Date().toLocaleDateString()}</p>
+      <p className="print-only mt-2 text-xs text-muted">Saidlark report · {TABS.find((t) => t.id === tab)?.label} · {p.domain} · {new Date().toLocaleDateString()}</p>
 
       <div role="tablist" aria-label="Check sections" onKeyDown={onTabKey} className="mt-6 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-line [scrollbar-width:none]">
         {TABS.map((t) => (
@@ -237,8 +237,8 @@ export default function ProjectView({ id }: { id: string }) {
               {running && <p className="text-sm text-muted" role="status">The AIs are being asked automatically. Stop the scan on the Answers tab to switch.</p>}
               <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                 {modeCard("paste", "Ask in your own accounts", "Open each question in ChatGPT, Claude, Gemini and DeepSeek (free plans work) and paste the answers back. About 20 minutes.", "Free")}
-                {modeCard("auto", "Ask automatically", realKeys ? `Surfaced asks ${realKeys} connected AI${realKeys > 1 ? "s" : ""} through their APIs, several times each. About 3 minutes.` : providers === null ? "Checking which AIs are connected…" : "Not available yet: automatic checks need accounts and API keys on the server. Free mode works now.", realKeys ? "Uses API credits" : "Not available")}
-                {modeCard("estimate", "Estimate from the pages AIs read", "No AI is asked. Surfaced reads the pages AIs lean on for your questions and estimates how often you'd be named. Quick, free and approximate; your saved answers stay as they are.", "Experimental")}
+                {modeCard("auto", "Ask automatically", realKeys ? `Saidlark asks ${realKeys} connected AI${realKeys > 1 ? "s" : ""} through their APIs, several times each. About 3 minutes.` : providers === null ? "Checking which AIs are connected…" : "Not available yet: automatic checks need accounts and API keys on the server. Free mode works now.", realKeys ? "Uses API credits" : "Not available")}
+                {modeCard("estimate", "Estimate from the pages AIs read", "No AI is asked. Saidlark reads the pages AIs lean on for your questions and estimates how often you'd be named. Quick, free and approximate; your saved answers stay as they are.", "Experimental")}
               </div>
               <button type="button" className="btn btn-primary" onClick={() => go("answers")} disabled={!analysis.prompts.length}>Continue to answers →</button>
             </section>
@@ -268,7 +268,7 @@ export default function ProjectView({ id }: { id: string }) {
                     const on = picked.includes(x.id), can = x.connected || x.demo;
                     return (
                       <button key={x.id} type="button" disabled={!can || running} aria-pressed={on && can} onClick={() => setPicked((s) => (on ? s.filter((i) => i !== x.id) : [...s, x.id]))}
-                        className={`chip !px-3 !py-1.5 !text-sm ${on && can ? "!bg-ink !text-white" : ""} ${!can ? "opacity-50" : ""}`}
+                        className={`chip !px-3 !py-1.5 !text-sm ${on && can ? "!bg-ink !text-bg" : ""} ${!can ? "opacity-50" : ""}`}
                         title={!can ? `${x.label} isn't connected.` : undefined}>
                         {x.label}{x.demo ? " (demo)" : ""}{!can ? " · not connected" : ""}
                       </button>
@@ -301,9 +301,9 @@ export default function ProjectView({ id }: { id: string }) {
               <p className="rounded-2xl border border-dashed border-line p-6 text-center text-sm text-muted">Your score appears here as answers come in.</p>
             )}
             {(estimating ? est?.score != null : hasResults) && !running && (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-ink p-5 text-white">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-panel p-5 text-on-panel">
                 <p className="text-sm"><span className="font-semibold">Next:</span> get listed on the sites these AIs read.</p>
-                <button type="button" className="btn bg-white !text-ink hover:bg-[#eef0f4]" onClick={() => go("listings")}>See where to submit →</button>
+                <button type="button" className="btn bg-on-panel !text-panel hover:opacity-90" onClick={() => go("listings")}>See where to submit →</button>
               </div>
             )}
           </>

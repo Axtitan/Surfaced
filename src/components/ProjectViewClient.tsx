@@ -8,8 +8,8 @@ const ProjectView = dynamic(() => import("./ProjectView"), {
   ssr: false,
   loading: () => (
     <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-8 sm:pt-12" aria-busy="true" aria-label="Loading the check">
-      <div className="h-10 w-64 animate-pulse rounded-lg bg-[#eceef1]" />
-      <div className="mt-6 h-40 animate-pulse rounded-2xl bg-[#f4f5f7]" />
+      <div className="h-10 w-64 animate-pulse rounded-lg bg-fill" />
+      <div className="mt-6 h-40 animate-pulse rounded-2xl bg-fill" />
     </div>
   ),
 });

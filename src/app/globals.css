@@ -2,39 +2,68 @@
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-display: var(--font-stix), ui-serif, Georgia, serif;
+
+  /* Saidlark tokens. The values live on :root below, so one set of class names serves light and dark. The Figma
+     file "Saidlark brand" has the same names as variables with Light and Dark modes. */
+  --color-bg: var(--bg);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-fill: var(--fill);
+  --color-line: var(--line);
+  --color-strong: var(--strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-panel: var(--panel);
+  --color-on-panel: var(--on-panel);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
 }
 
-@theme {
-  --color-ink: #14161a;
-  --color-muted: #5d6470;
-  --color-line: #e3e5e9;
-  --color-paper: #f7f7f5;
-  --color-brand: #3b5bfd;
-  --color-good: #0f7a48;
-  --color-warn: #975a16;
-  --color-bad: #c2362f;
+/* Light: the editorial direction (white paper, serif headlines, violet accent, the dawn painting). */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff; --paper: #faf8fa; --surface: #ffffff; --fill: #f2f0f3; --line: #e8e5ea; --strong: #cfcad3;
+  --ink: #0b0a0c; --muted: #66626b; --brand: #7050df; --panel: #0b0a0c; --on-panel: #ffffff;
+  --good: #0f7a48; --warn: #975a16; --bad: #c2362f;
+  --glow: none;
 }
 
-html { background: #fff; color: var(--color-ink); }
+/* Dark: the dark direction (black ground, hairline borders, a cold teal glow round cards). Follows the device setting. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --paper: #0a0a0a; --surface: #050505; --fill: #1a1a1a; --line: #222222; --strong: #3a3a3a;
+    --ink: #eeefef; --muted: #9a9a9e; --brand: #8b7cf6; --panel: #111111; --on-panel: #eeefef;
+    --good: #3fb950; --warn: #d29922; --bad: #f85149;
+    --glow: 0 0 24px rgba(21, 37, 43, .7);
+    /* The status tints and notes use Tailwind's palette; these are their dark equivalents. */
+    --color-amber-50: #2a1f08; --color-amber-200: #5a4310; --color-amber-950: #f5d58a;
+    --color-emerald-50: #0d2416; --color-red-50: #2c1110;
+    --color-sky-50: #0b1e2a; --color-sky-100: #10283a; --color-sky-800: #8cc8ee; --color-sky-900: #a9d6f3; --color-sky-950: #cfe7f8;
+  }
+}
+
+html { background: var(--bg); color: var(--color-ink); }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
 
-.card { background: #fff; border: 1px solid var(--color-line); border-radius: 16px; }
-.font-display { font-variation-settings: "opsz" 96; font-weight: 500; letter-spacing: -0.025em; }
+.card { background: var(--surface); border: 1px solid var(--color-line); border-radius: 16px; box-shadow: var(--glow); }
+.font-display { font-weight: 400; letter-spacing: -0.03em; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: 999px; padding: .55rem 1.1rem; font-weight: 600; font-size: .9rem; transition: background .15s, opacity .15s; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
-.btn-primary { background: var(--color-ink); color: #fff; }
-.btn-primary:hover:not(:disabled) { background: #2a2e36; }
-.btn-ghost { background: #fff; border: 1px solid var(--color-line); color: var(--color-ink); }
-.btn-ghost:hover:not(:disabled) { background: #f1f2f4; }
-.field { width: 100%; border: 1px solid var(--color-line); border-radius: 12px; padding: .55rem .75rem; background: #fff; font-size: .92rem; }
+.btn-primary { background: var(--color-ink); color: var(--bg); }
+.btn-primary:hover:not(:disabled) { opacity: .88; }
+.btn-ghost { background: var(--surface); border: 1px solid var(--color-line); color: var(--color-ink); }
+.btn-ghost:hover:not(:disabled) { background: var(--fill); }
+.field { width: 100%; border: 1px solid var(--color-line); border-radius: 12px; padding: .55rem .75rem; background: var(--surface); color: var(--color-ink); font-size: .92rem; }
 .field:focus { outline: 2px solid var(--color-brand); outline-offset: -1px; }
-.chip { display: inline-flex; align-items: center; gap: .3rem; border-radius: 999px; padding: .15rem .6rem; font-size: .75rem; font-weight: 600; background: #eef0f4; color: var(--color-muted); }
+.chip { display: inline-flex; align-items: center; gap: .3rem; border-radius: 999px; padding: .15rem .6rem; font-size: .75rem; font-weight: 600; background: var(--fill); color: var(--color-muted); }
 .label { font-size: .78rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: .04em; }
 
 /* "Skip to content": hidden until focused by keyboard (§16.4). */
-.skip-link { position: absolute; left: .75rem; top: -4rem; z-index: 100; border-radius: 999px; background: var(--color-ink); color: #fff; padding: .6rem 1rem; font-weight: 600; font-size: .9rem; }
+.skip-link { position: absolute; left: .75rem; top: -4rem; z-index: 100; border-radius: 999px; background: var(--color-ink); color: var(--bg); padding: .6rem 1rem; font-weight: 600; font-size: .9rem; }
 .skip-link:focus { top: .75rem; }
 
 /* Long-form pages (legal, guides). */
@@ -48,7 +77,7 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 .prose-page a { text-decoration: underline; text-underline-offset: 3px; }
 .prose-page table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .prose-page th, .prose-page td { border-bottom: 1px solid var(--color-line); padding: .5rem .5rem .5rem 0; text-align: left; vertical-align: top; }
-.prose-page code { font-size: .88em; background: #eef0f4; border-radius: 6px; padding: .05rem .3rem; }
+.prose-page code { font-size: .88em; background: var(--fill); border-radius: 6px; padding: .05rem .3rem; }
 
 /* Respect reduced motion (§16.4). */
 /* Sections well below the first screen: the browser skips their layout and paint until they near the viewport.
@@ -64,6 +93,8 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 .print-only { display: none; }
 @media print {
   @page { margin: 14mm; }
+  /* Always print in the light palette, whatever the screen uses. */
+  :root { --bg: #fff; --paper: #fff; --surface: #fff; --fill: #f2f0f3; --line: #e8e5ea; --strong: #cfcad3; --ink: #0b0a0c; --muted: #66626b; --brand: #7050df; --panel: #0b0a0c; --on-panel: #fff; --good: #0f7a48; --warn: #975a16; --bad: #c2362f; --glow: none; }
   html, body, main, .bg-paper { background: #fff !important; }
   .print-only { display: block; }
   .no-print, [role="tablist"], nextjs-portal, button, select, input, textarea, form, .btn { display: none !important; }

@@ -26,7 +26,7 @@ function Pitch({ profile, page }: { profile: Profile; page: CitedPage }) {
         <span className="sr-only">Email to the page&apos;s author</span>
         <textarea className="field min-h-48 font-mono text-xs" readOnly value={draft.body} />
       </label>
-      <p className="text-xs text-muted">Find the author&apos;s contact on the page, add your name, and edit it to sound like you. Surfaced never sends it.</p>
+      <p className="text-xs text-muted">Find the author&apos;s contact on the page, add your name, and edit it to sound like you. Saidlark never sends it.</p>
       <div className="flex flex-wrap gap-2">
         <button type="button" className="btn btn-ghost !px-3 !py-1.5 !text-sm" onClick={async () => {
           try { await navigator.clipboard.writeText(`Subject: ${draft.subject}\n\n${draft.body}`); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* clipboard blocked */ }

@@ -17,7 +17,7 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
 
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className="rounded-xl border border-line bg-white p-4">
+    <div className="rounded-xl border border-line bg-surface p-4">
       <dt className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</dt>
       <dd className="mt-1 text-2xl font-semibold tabular-nums">{value}</dd>
       {note && <dd className="mt-0.5 text-xs text-muted">{note}</dd>}
@@ -70,7 +70,7 @@ export default function Overview({ profile, runs, prompts, summary, checks, cite
           <Stat label="Based on" value="Pages" note="no AI was asked" />
         </dl>
       ) : (
-        <p className="text-sm text-muted">No estimate yet. Run it on the Answers tab: Surfaced reads the pages AIs lean on for your questions and estimates how often they&apos;d name {profile.name}.</p>
+        <p className="text-sm text-muted">No estimate yet. Run it on the Answers tab: Saidlark reads the pages AIs lean on for your questions and estimates how often they&apos;d name {profile.name}.</p>
       )}
       <button type="button" className="btn btn-ghost !px-3 !py-1.5 !text-sm" onClick={() => onGo("answers")}>{estimate.score != null ? "Open the estimate" : "Run the estimate"}</button>
     </section>
@@ -90,7 +90,7 @@ export default function Overview({ profile, runs, prompts, summary, checks, cite
       <section className="card p-6 sm:p-8">
         <h2 className="text-lg font-semibold">Start with the answers</h2>
         <p className="mt-2 max-w-2xl text-sm text-muted">
-          Ask your {prompts.length} questions in ChatGPT, Claude, Gemini and DeepSeek and paste what they say. Surfaced then scores whether they
+          Ask your {prompts.length} questions in ChatGPT, Claude, Gemini and DeepSeek and paste what they say. Saidlark then scores whether they
           name {profile.name}, who they name instead, and which pages they rely on.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">

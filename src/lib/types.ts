@@ -85,7 +85,7 @@ export type Destination = {
 
 export type PlannedDestination = Destination & { score: number; reasons: string[]; citedByAI: number };
 
-/** One page the AIs cited, after Surfaced fetched it (§9.7). Only parsed facts, never the page itself (§12.8 rule 8). */
+/** One page the AIs cited, after Saidlark fetched it (§9.7). Only parsed facts, never the page itself (§12.8 rule 8). */
 export type CitedPage = {
   url: string;
   domain: string;

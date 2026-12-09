@@ -52,7 +52,7 @@ export default function Competitors({ profile, runs }: { profile: Profile; runs:
             <tr key={r.name} className="border-t border-line">
               <th scope="row" className={`py-2.5 pr-3 text-left ${r.isYou ? "font-semibold" : "font-normal"}`}>
                 {r.name}{r.isYou && <span className="chip ml-2">you</span>}
-                <div className="mt-1.5 h-1.5 rounded-full bg-[#e9ebef]" aria-hidden><div className={`h-full rounded-full ${r.isYou ? "bg-brand" : "bg-ink/70"}`} style={{ width: pct(r.share) }} /></div>
+                <div className="mt-1.5 h-1.5 rounded-full bg-fill" aria-hidden><div className={`h-full rounded-full ${r.isYou ? "bg-brand" : "bg-ink/70"}`} style={{ width: pct(r.share) }} /></div>
               </th>
               <td className="py-2.5 text-right tabular-nums">{r.answers} of {scored}</td>
               <td className="py-2.5 text-right font-semibold tabular-nums">{pct(r.share)}</td>

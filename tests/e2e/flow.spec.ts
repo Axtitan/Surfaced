@@ -90,7 +90,7 @@ test("check tabs: overview, cited pages, listing verification, print view and de
   // Print view: navigation and controls are left out, the report header is shown.
   await page.emulateMedia({ media: "print" });
   await expect(page.getByRole("tablist")).toBeHidden();
-  await expect(page.getByText(/^Surfaced report · Cited pages/)).toBeVisible();
+  await expect(page.getByText(/^Saidlark report · Cited pages/)).toBeVisible();
   await page.emulateMedia({ media: "screen" });
 
   // Listing verification on a submitted listing.

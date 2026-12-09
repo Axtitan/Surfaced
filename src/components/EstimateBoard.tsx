@@ -5,7 +5,7 @@ import { calibration, estimateCheck, pagesToRead, parseUrls, evidenceFor, type B
 import { EXTERNAL_REL, safeHref } from "@/lib/safe-href";
 import type { CitedPage, Profile, Run } from "@/lib/types";
 
-/* Estimate mode (experimental): no AI is asked. For each question Surfaced reads the pages AIs lean on (pages real
+/* Estimate mode (experimental): no AI is asked. For each question Saidlark reads the pages AIs lean on (pages real
    answers cited, or pages the user adds) and estimates how often the product would be named. Always labelled as an
    estimate, kept apart from real answers, and compared with them when the check has both. */
 
@@ -156,7 +156,7 @@ export default function EstimateBoard({ profile, prompts, runs, added, report, o
           <span className="chip !bg-amber-50 !text-warn">Experimental</span>
         </div>
         <p className="max-w-3xl text-sm text-muted">
-          AIs mostly name the products on the pages they read. Surfaced reads those pages and estimates how often {profile.name} would be named.
+          AIs mostly name the products on the pages they read. Saidlark reads those pages and estimates how often {profile.name} would be named.
           This is an estimate, not a measurement: real answers vary, and nothing here replaces or changes the answers you&apos;ve saved.
         </p>
         <div aria-live="polite" className="space-y-2">
