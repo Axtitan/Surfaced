@@ -154,7 +154,7 @@ export function clearAll() {
   window.dispatchEvent(new Event(CHANGED));
 }
 
-/** Rough share of this browser's storage that Surfaced uses, for the storage warning (F-12). */
+/** Rough share of this browser's storage that Saidlark uses, for the storage warning (F-12). */
 export function storageBytes() {
   let n = 0;
   try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i) ?? ""; if (k.startsWith("surfaced:")) n += k.length + (localStorage.getItem(k)?.length ?? 0); } } catch { /* ignore */ }

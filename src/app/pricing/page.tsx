@@ -7,7 +7,7 @@ import { PLANS } from "@/lib/plans";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "Surfaced is free in paste-in mode. Planned paid plans add automatic weekly checks, more sites and agency features.",
+  description: "Saidlark is free in paste-in mode. Planned paid plans add automatic weekly checks, more sites and agency features.",
   alternates: { canonical: "/pricing" },
 };
 

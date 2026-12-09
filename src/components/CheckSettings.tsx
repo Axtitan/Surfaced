@@ -19,7 +19,7 @@ export default function CheckSettings({ project, locked }: { project: Project; l
     const data = { version: 1, exportedAt: new Date().toISOString(), check: project, kit: read(`surfaced:kit:${project.id}`), tracker: read(`surfaced:track:${project.id}`), listings: read(`surfaced:live:${project.id}`) };
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
-    a.download = `surfaced-${project.id}-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `saidlark-${project.id}-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }

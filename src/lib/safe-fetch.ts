@@ -60,7 +60,7 @@ export const nodeTransport: Transport = (url, address, { maxBytes, timeoutMs }) 
       opts?.all ? cb(null, [address]) : cb(null, address.address, address.family)) as never,
     servername: isIP(host) ? undefined : host,
     headers: {
-      "User-Agent": `Mozilla/5.0 (compatible; SurfacedBot/0.3; +${SITE_URL}/bot)`,
+      "User-Agent": `Mozilla/5.0 (compatible; SaidlarkBot/0.3; +${SITE_URL}/bot)`,
       Accept: "text/html,text/plain;q=0.9,*/*;q=0.5",
       "Accept-Encoding": "gzip, deflate, br",
     },

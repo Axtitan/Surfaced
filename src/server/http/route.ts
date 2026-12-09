@@ -79,7 +79,7 @@ export function route<S extends z.ZodType | undefined = undefined>(opts: Options
     let status = 500;
     try {
       if (STATE_CHANGING.has(req.method) && opts.auth !== "webhook" && opts.auth !== "job" && opts.originCheck !== false && !sameOrigin(req))
-        throw new AppError("forbidden", "This request must come from the Surfaced site.");
+        throw new AppError("forbidden", "This request must come from the Saidlark site.");
       if (opts.auth === "user" || opts.auth === "admin") throw new AppError("unauthenticated", "Sign in to do this.");
       if (opts.auth === "webhook" || opts.auth === "job") throw new AppError("unauthenticated", "Not available.");
 

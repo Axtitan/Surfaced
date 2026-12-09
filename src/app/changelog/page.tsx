@@ -3,11 +3,16 @@ import { PageHead, SitePage } from "@/components/site/SiteChrome";
 
 export const metadata: Metadata = {
   title: "Changelog",
-  description: "What's new in Surfaced.",
+  description: "What's new in Saidlark.",
   alternates: { canonical: "/changelog" },
 };
 
 const ENTRIES = [
+  { date: "2026-12-09", title: "Surfaced is now Saidlark", items: [
+    "New name, same tool. Your saved checks, listing kits and submission progress carry over; there's nothing to do.",
+    "A new look: serif headlines and a violet accent, and a dark mode that follows your device's setting.",
+    "The reader is now SaidlarkBot. robots.txt rules written for SurfacedBot are still obeyed.",
+  ] },
   { date: "2026-11-19", title: "Fewer false matches", items: [
     "A brand name that's also an ordinary word (Notion, Wave, Harvest) now counts only where the answer writes it as a name, with a capital. \"The notion of…\" or \"a new wave of…\" no longer counts as being named.",
     "Names in capitals, web addresses and brands that are written in lower case still count as before.",

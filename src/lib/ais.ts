@@ -1,6 +1,6 @@
 import type { AiId, ProviderId } from "./types";
 
-/* The AIs Surfaced scores. The core four can be asked automatically (through their APIs) or by pasting; the extras are
+/* The AIs Saidlark scores. The core four can be asked automatically (through their APIs) or by pasting; the extras are
    paste-only and optional, so a complete free check stays at four answers per question. */
 
 export const CORE_AIS: ProviderId[] = ["chatgpt", "claude", "gemini", "deepseek"];

@@ -14,14 +14,14 @@ describe("robotsAllows", () => {
     "Allow: /private/ok",
     "Disallow: /*.pdf$",
     "",
-    "User-agent: SurfacedBot",
+    "User-agent: SaidlarkBot",
     "Disallow: /no-surfaced",
   ].join("\r\n");
 
   it("uses the named group over * when one exists", () => {
-    // The SurfacedBot group replaces the * rules entirely.
-    expect(robotsAllows(robots, "SurfacedBot", "/private")).toBe(true);
-    expect(robotsAllows(robots, "SurfacedBot", "/no-surfaced/x")).toBe(false);
+    // The SaidlarkBot group replaces the * rules entirely.
+    expect(robotsAllows(robots, "SaidlarkBot", "/private")).toBe(true);
+    expect(robotsAllows(robots, "SaidlarkBot", "/no-surfaced/x")).toBe(false);
   });
   it("falls back to * for other agents", () => {
     expect(robotsAllows(robots, "OtherBot", "/private/x")).toBe(false);
@@ -159,10 +159,15 @@ const brand = { name: "Acme", aliases: [], domain: "acme.com" };
 describe("politeRead", () => {
   beforeEach(() => { clearCrawlCaches(); vi.unstubAllEnvs(); });
 
-  it("doesn't fetch a page robots.txt disallows for SurfacedBot", async () => {
-    const { deps, calls } = fakeWeb({ "https://b.com/robots.txt": { body: "User-agent: SurfacedBot\nDisallow: /reviews" } });
+  it("doesn't fetch a page robots.txt disallows for SaidlarkBot", async () => {
+    const { deps, calls } = fakeWeb({ "https://b.com/robots.txt": { body: "User-agent: SaidlarkBot\nDisallow: /reviews" } });
     const r = await politeRead("https://b.com/reviews/1", deps);
     expect(r).toMatchObject({ ok: false, status: "blocked" });
+    expect(calls).toEqual(["https://b.com/robots.txt"]);
+  });
+  it("still obeys rules written for the old name, SurfacedBot", async () => {
+    const { deps, calls } = fakeWeb({ "https://b.com/robots.txt": { body: "User-agent: SurfacedBot\nDisallow: /" } });
+    expect(await politeRead("https://b.com/page", deps)).toMatchObject({ ok: false, status: "blocked" });
     expect(calls).toEqual(["https://b.com/robots.txt"]);
   });
   it("treats an unreachable robots.txt as disallow, and a missing one as allow", async () => {

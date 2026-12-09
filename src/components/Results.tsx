@@ -29,8 +29,8 @@ export default function Results({ profile, runs, total, running, summary, provid
         </p>
       )}
       <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-        <div role="img" aria-label={`Score ${summary.score} out of 100`} className="relative grid h-32 w-32 shrink-0 place-items-center rounded-full" style={{ background: `conic-gradient(var(--color-ink) ${summary.score * 3.6}deg, #e9ebef 0)` }}>
-          <div className="grid h-24 w-24 place-items-center rounded-full bg-white text-center">
+        <div role="img" aria-label={`Score ${summary.score} out of 100`} className="relative grid h-32 w-32 shrink-0 place-items-center rounded-full" style={{ background: `conic-gradient(var(--color-ink) ${summary.score * 3.6}deg, var(--fill) 0)` }}>
+          <div className="grid h-24 w-24 place-items-center rounded-full bg-surface text-center">
             <div aria-hidden><div className="text-3xl font-bold">{summary.score}</div><div className="text-xs text-muted">out of 100</div></div>
           </div>
         </div>
@@ -50,7 +50,7 @@ export default function Results({ profile, runs, total, running, summary, provid
           return (
             <div key={p.id} className="rounded-xl border border-line p-4">
               <div className="flex items-baseline justify-between"><span className="font-semibold">{label(p.id)}</span><span className="text-2xl font-bold">{p.runs ? pct(p.rate) : "–"}</span></div>
-              <div className="mt-2 h-1.5 rounded-full bg-[#e9ebef]"><div className="h-full rounded-full bg-ink" style={{ width: pct(p.rate) }} /></div>
+              <div className="mt-2 h-1.5 rounded-full bg-fill"><div className="h-full rounded-full bg-ink" style={{ width: pct(p.rate) }} /></div>
               <p className="mt-2 text-xs text-muted">
                 {p.mentioned} of {p.runs} answers{p.runs >= 4 ? `, likely ${pct(lo)}–${pct(hi)}` : ""}
                 {p.avgRank ? ` · avg position ${p.avgRank.toFixed(1)}` : ""}
@@ -101,7 +101,7 @@ export default function Results({ profile, runs, total, running, summary, provid
             <button type="button" className="btn btn-ghost !px-3 !py-1" onClick={() => setOpen(null)}>Close</button>
           </div>
           {detail.map((r) => (
-            <article key={r.id} className="space-y-2 rounded-lg border border-line bg-white p-4">
+            <article key={r.id} className="space-y-2 rounded-lg border border-line bg-surface p-4">
               <div className="flex flex-wrap gap-2 text-xs">
                 <span className={`chip ${r.mentioned ? "!bg-emerald-50 !text-good" : "!bg-red-50 !text-bad"}`}>{!r.ok ? "Failed" : r.mentioned ? `Named you${r.rank ? ` at #${r.rank}` : ""}` : "Didn't name you"}</span>
                 <span className="chip">{r.mode === "search" ? "web search" : "no web search"}</span>

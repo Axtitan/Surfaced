@@ -1,4 +1,4 @@
-# Surfaced
+# Saidlark
 
 Checks whether ChatGPT, Claude, Gemini and DeepSeek recommend a product or business, and gets it listed on the
 sites those assistants read.

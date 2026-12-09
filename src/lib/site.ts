@@ -171,14 +171,14 @@ export async function inspectSite(url: URL): Promise<{ page: PageInfo; checks: C
     label: "Structured data (JSON-LD)",
     status: usefulLd.length ? "pass" : "warn",
     detail: usefulLd.length ? `Found ${usefulLd.join(", ")}.` : page.jsonLdTypes.length ? `Found ${page.jsonLdTypes.join(", ")}, but nothing describing the business or product.` : "No JSON-LD found.",
-    fix: usefulLd.length ? undefined : "Add Organization plus SoftwareApplication, Product or LocalBusiness JSON-LD. Surfaced generates a snippet for you below.",
+    fix: usefulLd.length ? undefined : "Add Organization plus SoftwareApplication, Product or LocalBusiness JSON-LD. Saidlark generates a snippet for you below.",
   });
   checks.push({
     id: "llms",
     label: "llms.txt",
     status: llms ? "pass" : "warn",
     detail: llms ? "Found /llms.txt." : "No /llms.txt. It's an emerging convention, not a confirmed ranking factor, but it's cheap and gives assistants a clean summary.",
-    fix: llms ? undefined : "Publish /llms.txt. Surfaced generates one for you below.",
+    fix: llms ? undefined : "Publish /llms.txt. Saidlark generates one for you below.",
   });
   const hasSitemap = !!sitemap || /^sitemap:/im.test(robots ?? "");
   checks.push({

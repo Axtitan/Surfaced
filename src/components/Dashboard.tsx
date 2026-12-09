@@ -60,14 +60,14 @@ export default function Dashboard() {
       )}
       {!projects && (
         <ul className="mt-4 grid gap-3 md:grid-cols-2" aria-busy="true" aria-label="Loading your checks">
-          {[0, 1].map((i) => <li key={i} className="card h-[98px] animate-pulse bg-[#f4f5f7]" />)}
+          {[0, 1].map((i) => <li key={i} className="card h-[98px] animate-pulse bg-fill" />)}
         </ul>
       )}
       <ul className="mt-4 grid gap-3 md:grid-cols-2">
         {projects?.map((m) => {
           const sub = submittedCount(m.id);
           return (
-            <li key={m.id} className="card group relative flex items-center gap-4 p-5 transition hover:border-[#c9cdd4]">
+            <li key={m.id} className="card group relative flex items-center gap-4 p-5 transition hover:border-strong">
               <ScoreRing score={m.score} size={58} />
               <div className="min-w-0 flex-1">
                 <Link href={`/app/p/${m.id}`} className="font-semibold after:absolute after:inset-0">{m.name}</Link>
@@ -79,7 +79,7 @@ export default function Dashboard() {
                   <span>Updated <time dateTime={new Date(m.updatedAt).toISOString()} title={new Date(m.updatedAt).toLocaleString()}>{ago(m.updatedAt)}</time></span>
                 </div>
               </div>
-              <button type="button" aria-label={`Delete the check for ${m.domain}`} className="relative z-10 rounded-md px-2 py-1 text-xs text-muted opacity-100 hover:bg-[#eef0f4] hover:text-bad sm:opacity-0 sm:group-hover:opacity-100 sm:focus:opacity-100"
+              <button type="button" aria-label={`Delete the check for ${m.domain}`} className="relative z-10 rounded-md px-2 py-1 text-xs text-muted opacity-100 hover:bg-fill hover:text-bad sm:opacity-0 sm:group-hover:opacity-100 sm:focus:opacity-100"
                 onClick={() => { if (confirm(`Delete the check for ${m.domain}? Its answers and listing progress will be removed from this browser.`)) deleteProject(m.id); }}>
                 Delete
               </button>

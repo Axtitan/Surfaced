@@ -11,7 +11,7 @@ to fix it and what to tell users. No secrets belong here: name a key, never past
 | [Spend](spend.md) | An AI provider's spend alert fires, or costs look wrong |
 | [Key rotation](key-rotation.md) | Every 90 days, and at once if a key may have leaked |
 | [Security policy (CSP)](csp.md) | CSP reports appear, or enforcing the policy broke a page |
-| [Crawler complaints](crawler-complaints.md) | A site owner asks SurfacedBot to stop reading their site |
+| [Crawler complaints](crawler-complaints.md) | A site owner asks SaidlarkBot to stop reading their site |
 | [Security reports](security-reports.md) | Someone reports a vulnerability |
 
 Pages for alerts that need parts not built yet (webhooks, sign-in anomalies, queue lag, backups) are written when those
@@ -34,6 +34,6 @@ Set in Vercel → **Settings → Environment Variables** for Production, then re
 |---|---|
 | `SURFACED_PAUSE_SCANS=1` | Stops every automatic AI call at once. Paste mode and Estimate mode keep working |
 | `AUTH_ENABLED` | Unset in production: automatic checks are refused. Set to `1` only once accounts, quotas and the spend guard exist |
-| `CRAWL_DENYLIST` | Comma-separated domains SurfacedBot never reads (subdomains included) |
+| `CRAWL_DENYLIST` | Comma-separated domains SaidlarkBot never reads (subdomains included) |
 | `CSP_ENFORCE=1` | Enforces the content security policy. Remove to go back to report-only |
 | `SCANS_PER_HOUR`, `MAX_SCAN_USD` | Per-user scan rate and the cost ceiling for one scan |

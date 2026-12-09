@@ -115,7 +115,7 @@ export default function NewCheck() {
           <ol className="space-y-2 border-t border-line pt-4 text-sm" aria-live="polite">
             {STEPS.map((s, i) => (
               <li key={s} className={`flex items-center gap-2.5 ${i > step ? "text-muted/60" : i === step ? "font-medium" : "text-muted"}`}>
-                <span className={`grid h-4 w-4 place-items-center rounded-full text-[10px] ${i < step ? "bg-good text-white" : i === step ? "animate-pulse bg-ink" : "border border-line"}`}>{i < step ? "✓" : ""}</span>
+                <span className={`grid h-4 w-4 place-items-center rounded-full text-[10px] ${i < step ? "bg-good text-bg" : i === step ? "animate-pulse bg-ink" : "border border-line"}`}>{i < step ? "✓" : ""}</span>
                 {s}
               </li>
             ))}

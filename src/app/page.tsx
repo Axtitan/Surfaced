@@ -32,7 +32,7 @@ function Preview() {
       </div>
       <div className="grid grid-cols-4 gap-px bg-line text-center text-xs">
         {([["ChatGPT", 30], ["Claude", 40], ["Gemini", 40], ["DeepSeek", 10]] as const).map(([n, v]) => (
-          <div key={n} className="bg-white p-3"><div className="text-muted">{n}</div><div className="mt-0.5 text-lg font-semibold">{v}%</div></div>
+          <div key={n} className="bg-surface p-3"><div className="text-muted">{n}</div><div className="mt-0.5 text-lg font-semibold">{v}%</div></div>
         ))}
       </div>
       <div className="divide-y divide-line">
@@ -55,7 +55,7 @@ function Preview() {
 
 export default function Home() {
   return (
-    <div className="bg-white">
+    <div className="bg-surface">
       <JsonLd data={{ "@graph": [orgLd(), appLd(), faqLd(FAQ)] }} />
       <Top backdrop={<HeroBackdrop />} />
 
@@ -100,7 +100,7 @@ export default function Home() {
           </div>
           <ul className="mt-12 flex flex-wrap gap-2.5">
             {PLACES.map((p) => <li key={p} className="rounded-full border border-line px-4 py-2 text-sm">{p}</li>)}
-            <li><Link href="/directories" className="block rounded-full bg-ink px-4 py-2 text-sm text-white">+ {formatCount(CATALOG_COUNT - PLACES.length)} more</Link></li>
+            <li><Link href="/directories" className="block rounded-full bg-ink px-4 py-2 text-sm text-bg">+ {formatCount(CATALOG_COUNT - PLACES.length)} more</Link></li>
           </ul>
         </section>
 
@@ -129,9 +129,9 @@ export default function Home() {
         </section>
 
         <section className="below-fold px-5 pb-16 sm:px-8">
-          <div className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[32px] px-6 py-20 text-center">
+          <div className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[32px] px-6 py-20 text-center dark:ring-1 dark:ring-line">
             <BandBackdrop />
-            <div className="absolute inset-0 -z-10 bg-white/60" />
+            <div className="absolute inset-0 -z-10 bg-bg/60 dark:bg-[radial-gradient(70%_80%_at_50%_100%,#15252b_0%,#050505_100%)]" />
             <h2 className="mx-auto max-w-2xl font-display text-4xl leading-tight sm:text-5xl">Find out what AI says about you today</h2>
             <Link href="/app/new" className="btn btn-primary mt-8 !px-7 !py-3">Check my visibility →</Link>
           </div>

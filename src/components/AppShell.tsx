@@ -32,7 +32,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   if (menuPath !== path) { setMenuPath(path); setOpen(false); }
 
   const item = (href: string, active: boolean, children: React.ReactNode) => (
-    <Link key={href} href={href} className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm ${active ? "bg-white font-medium text-ink shadow-[0_1px_2px_rgba(20,22,26,.06)] ring-1 ring-line" : "text-muted hover:bg-white/70 hover:text-ink"}`}>
+    <Link key={href} href={href} className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm ${active ? "bg-surface font-medium text-ink shadow-[0_1px_2px_rgba(20,22,26,.06)] ring-1 ring-line" : "text-muted hover:bg-surface/70 hover:text-ink"}`}>
       {children}
     </Link>
   );
@@ -50,14 +50,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           {projects.length === 0 && <p className="px-2.5 text-sm text-muted">None yet.</p>}
           {projects.map((m) => item(`/app/p/${m.id}`, path === `/app/p/${m.id}`, (
             <>
-              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-[#eceef1] text-xs font-semibold uppercase text-ink">{m.name.slice(0, 1)}</span>
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-fill text-xs font-semibold uppercase text-ink">{m.name.slice(0, 1)}</span>
               <span className="min-w-0 flex-1 truncate">{m.name}</span>
               {m.score != null && <span className="text-xs tabular-nums text-muted" title={m.estimated ? "Estimated score" : undefined}>{m.estimated ? "~" : ""}{m.score}</span>}
             </>
           )))}
         </div>
       </div>
-      <div className="rounded-xl bg-white p-3 text-xs text-muted ring-1 ring-line">
+      <div className="rounded-xl bg-surface p-3 text-xs text-muted ring-1 ring-line">
         <span className="font-semibold text-ink">Free plan.</span> Checks are saved in this browser.
       </div>
     </div>
@@ -65,15 +65,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-paper lg:grid lg:grid-cols-[256px_minmax(0,1fr)] print:!block">
-      <aside className="no-print sticky top-0 hidden h-screen border-r border-line bg-[#f2f2ef] lg:block">{sidebar}</aside>
+      <aside className="no-print sticky top-0 hidden h-screen border-r border-line bg-paper lg:block">{sidebar}</aside>
       <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b border-line bg-paper/90 px-4 py-3 backdrop-blur lg:hidden">
         <Link href="/app" className="text-ink"><Logo /></Link>
         <button type="button" className="btn btn-ghost !px-3" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}>Menu</button>
       </header>
       {open && (
         <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <button type="button" className="absolute inset-0 bg-ink/30" onClick={() => setOpen(false)} aria-label="Close menu" />
-          <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] bg-[#f2f2ef] shadow-xl">{sidebar}</aside>
+          <button type="button" className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} aria-label="Close menu" />
+          <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] bg-paper shadow-xl">{sidebar}</aside>
         </div>
       )}
       <main id="main" tabIndex={-1} className="min-w-0 outline-none">{children}</main>

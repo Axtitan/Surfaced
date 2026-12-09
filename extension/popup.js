@@ -102,9 +102,9 @@ chrome.tabs.query({ active: true, currentWindow: true }, ([tab]) => {
       const list = (Array.isArray(captures) ? captures : []).slice(-19);
       list.push({ provider, text: a.text, links: a.links, at: Date.now() });
       await chrome.storage.local.set({ captures: list });
-      $("capstatus").textContent = "Sent. Switch to your Surfaced tab to review and save it.";
+      $("capstatus").textContent = "Sent. Switch to your Saidlark tab to review and save it.";
     } catch {
-      $("capstatus").textContent = "This page can't be read. Copy the answer and paste it into Surfaced instead.";
+      $("capstatus").textContent = "This page can't be read. Copy the answer and paste it into Saidlark instead.";
     }
   };
 });

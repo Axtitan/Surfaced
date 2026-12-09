@@ -8,7 +8,7 @@ export default function StorageWarning() {
   function download() {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(exportAll(), null, 2)], { type: "application/json" }));
-    a.download = `surfaced-checks-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `saidlark-checks-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
   }

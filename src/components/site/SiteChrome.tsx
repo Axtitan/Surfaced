@@ -14,9 +14,9 @@ export const NAV = [
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-line bg-white">
+    <header className="border-b border-line bg-surface">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4 sm:px-8">
-        <Link href="/" className="text-ink" aria-label="Surfaced home"><Logo /></Link>
+        <Link href="/" className="text-ink" aria-label="Saidlark home"><Logo /></Link>
         <nav className="order-3 flex w-full flex-wrap gap-x-5 gap-y-1 text-sm md:order-none md:mx-auto md:w-auto" aria-label="Main">
           {NAV.map((l) => <Link key={l.href} href={l.href} className="py-1 text-ink/80 hover:text-ink">{l.label}</Link>)}
         </nav>
@@ -32,7 +32,7 @@ export function SiteHeader() {
 const FOOTER = [
   { title: "Product", links: [["/how-it-works", "How it works"], ["/pricing", "Pricing"], ["/for/agencies", "For agencies"], ["/for/local-business", "For local businesses"], ["/changelog", "Changelog"]] },
   { title: "Free tools", links: [["/tools/ai-crawler-check", "AI crawler check"], ["/tools/llms-txt-generator", "llms.txt generator"], ["/tools/json-ld-generator", "JSON-LD generator"], ["/directories", "Directory guides"]] },
-  { title: "Legal", links: [["/privacy", "Privacy"], ["/terms", "Terms"], ["/cookies", "Cookies"], ["/acceptable-use", "Acceptable use"], ["/security", "Security"], ["/bot", "SurfacedBot"], ["/subprocessors", "Sub-processors"], ["/refunds", "Refunds"]] },
+  { title: "Legal", links: [["/privacy", "Privacy"], ["/terms", "Terms"], ["/cookies", "Cookies"], ["/acceptable-use", "Acceptable use"], ["/security", "Security"], ["/bot", "SaidlarkBot"], ["/subprocessors", "Sub-processors"], ["/refunds", "Refunds"]] },
 ] as const;
 
 export function SiteFooter() {
@@ -61,7 +61,7 @@ export function SiteFooter() {
 /** A standard marketing page: header, one main landmark (the skip link's target), footer. */
 export function SitePage({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="flex min-h-screen flex-col bg-surface">
       <SiteHeader />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">{children}</main>
       <SiteFooter />
@@ -98,10 +98,10 @@ export function Breadcrumbs({ items }: { items: { href?: string; label: string }
 export function CallToAction({ title = "Find out what AI says about you", body }: { title?: string; body?: string }) {
   return (
     <section className="mx-auto max-w-4xl px-5 pb-20 sm:px-8">
-      <div className="rounded-3xl bg-ink px-6 py-12 text-center text-white sm:px-10">
+      <div className="rounded-3xl border border-line bg-panel px-6 py-12 text-center text-on-panel sm:px-10">
         <h2 className="font-display text-3xl sm:text-4xl">{title}</h2>
-        {body && <p className="mx-auto mt-3 max-w-xl text-white/75">{body}</p>}
-        <Link href="/app/new" className="btn mt-7 bg-white !px-6 !py-3 text-ink hover:bg-[#eef0f4]">Check my visibility →</Link>
+        {body && <p className="mx-auto mt-3 max-w-xl text-on-panel/75">{body}</p>}
+        <Link href="/app/new" className="btn mt-7 bg-on-panel !px-6 !py-3 text-panel hover:opacity-90">Check my visibility →</Link>
       </div>
     </section>
   );

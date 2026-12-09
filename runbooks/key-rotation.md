@@ -19,7 +19,7 @@ None of these is ever set in a variable starting `NEXT_PUBLIC_` (those are sent 
 ## Rotating without downtime
 
 1. **Create the new key** in the provider's console. Name it with the environment and date, for example
-   `surfaced-production-2026-11`. Use a restricted key if the provider offers one.
+   `saidlark-production-2026-11`. Use a restricted key if the provider offers one.
 2. **Set it in Vercel:** Settings → Environment Variables → edit the variable for that one environment → save.
 3. **Redeploy** that environment (Deployments → ⋯ → Redeploy). Server variables are read when the function starts, so
    the new key is used once the deployment is live.

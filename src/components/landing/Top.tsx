@@ -8,11 +8,11 @@ import { Logo } from "../ui";
 type Audience = "products" | "local";
 const COPY: Record<Audience, { sub: string; placeholder: string }> = {
   products: {
-    sub: "Surfaced asks ChatGPT, Claude, Gemini and DeepSeek the questions your buyers ask, shows whether they recommend you or a competitor, and gets you listed on the comparison sites they read.",
+    sub: "Saidlark asks ChatGPT, Claude, Gemini and DeepSeek the questions your buyers ask, shows whether they recommend you or a competitor, and gets you listed on the comparison sites they read.",
     placeholder: "yourproduct.com",
   },
   local: {
-    sub: "When someone asks an AI for the best bakery, dentist or agency near them, does it say your name? Surfaced checks, then gets you onto the listings and review sites the AIs trust.",
+    sub: "When someone asks an AI for the best bakery, dentist or agency near them, does it say your name? Saidlark checks, then gets you onto the listings and review sites the AIs trust.",
     placeholder: "yourbusiness.com",
   },
 };
@@ -36,7 +36,7 @@ export default function Top({ backdrop }: { backdrop?: React.ReactNode }) {
       {backdrop}
 
       <header className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-5 sm:px-8">
-        <Link href="/" className="text-ink" aria-label="Surfaced home"><Logo /></Link>
+        <Link href="/" className="text-ink" aria-label="Saidlark home"><Logo /></Link>
         <div className="hidden items-center gap-1 rounded-full p-0.5 md:flex" role="group" aria-label="Who it's for">
           {(["products", "local"] as Audience[]).map((a) => (
             <button key={a} type="button" onClick={() => setAud(a)} aria-pressed={aud === a}
@@ -51,7 +51,7 @@ export default function Top({ backdrop }: { backdrop?: React.ReactNode }) {
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
           {/* There are no accounts yet, so this opens the app rather than promising a sign-in (F-18). */}
           <Link href="/app" className="hidden px-3 text-sm font-medium sm:inline">Open app</Link>
-          <Link href="/app/new" className="btn border border-ink bg-white/70 !px-5 text-ink backdrop-blur hover:bg-white">Start free</Link>
+          <Link href="/app/new" className="btn border border-ink bg-surface/70 !px-5 text-ink backdrop-blur hover:bg-surface">Start free</Link>
         </div>
       </header>
 
@@ -64,7 +64,7 @@ export default function Top({ backdrop }: { backdrop?: React.ReactNode }) {
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink/75 sm:text-lg">{c.sub}</p>
 
-        <form className="mt-9 flex w-full max-w-xl flex-col gap-2 rounded-[28px] bg-white p-1.5 shadow-[0_10px_40px_-12px_rgba(20,22,26,.35)] ring-1 ring-ink/10 sm:flex-row sm:rounded-full"
+        <form className="mt-9 flex w-full max-w-xl flex-col gap-2 rounded-[28px] bg-surface p-1.5 shadow-[0_10px_40px_-12px_rgba(20,22,26,.35)] ring-1 ring-ink/10 sm:flex-row sm:rounded-full"
           onSubmit={(e) => { e.preventDefault(); router.push(`/app/new?url=${encodeURIComponent(url)}&go=1`); }}>
           <input className="min-w-0 flex-1 rounded-full bg-transparent px-5 py-3 text-base outline-none placeholder:text-muted" placeholder={c.placeholder}
             value={url} onChange={(e) => setUrl(e.target.value)} required aria-label="Your website" inputMode="url" autoComplete="url" />

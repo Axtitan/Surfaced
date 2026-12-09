@@ -21,5 +21,5 @@
 
 ## Tell users
 
-"Surfaced is down / some pages aren't loading. We're on it and will update by HH:MM." When fixed: "Fixed at HH:MM. The
+"Saidlark is down / some pages aren't loading. We're on it and will update by HH:MM." When fixed: "Fixed at HH:MM. The
 cause was … ." Checks saved in browsers are unaffected by a server outage.

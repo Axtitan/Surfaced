@@ -54,11 +54,11 @@ export default async function Guide({ params }: Props) {
 
       <section className="mx-auto max-w-4xl px-5 sm:px-8">
         <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line text-sm sm:grid-cols-2">
-          <div className="bg-white p-4"><dt className="text-muted">Cost</dt><dd className="mt-1 font-medium">{PRICING[d.pricing] ?? d.pricing}{d.pricingNote ? <span className="mt-1 block font-normal text-muted">{d.pricingNote}</span> : null}</dd></div>
-          <div className="bg-white p-4"><dt className="text-muted">Link from the listing</dt><dd className="mt-1 font-medium">{LINK[d.link] ?? d.link}</dd></div>
-          {d.dr != null && <div className="bg-white p-4"><dt className="text-muted">Domain rating</dt><dd className="mt-1 font-medium">{d.dr} <span className="font-normal text-muted">(0–100; higher means more sites link to it)</span></dd></div>}
-          {d.traffic != null && <div className="bg-white p-4"><dt className="text-muted">Estimated monthly visits</dt><dd className="mt-1 font-medium">{d.traffic.toLocaleString("en-US")}</dd></div>}
-          {d.categories.length > 0 && <div className="bg-white p-4 sm:col-span-2"><dt className="text-muted">Good fit for</dt><dd className="mt-1 font-medium">{d.categories.join(", ")}</dd></div>}
+          <div className="bg-surface p-4"><dt className="text-muted">Cost</dt><dd className="mt-1 font-medium">{PRICING[d.pricing] ?? d.pricing}{d.pricingNote ? <span className="mt-1 block font-normal text-muted">{d.pricingNote}</span> : null}</dd></div>
+          <div className="bg-surface p-4"><dt className="text-muted">Link from the listing</dt><dd className="mt-1 font-medium">{LINK[d.link] ?? d.link}</dd></div>
+          {d.dr != null && <div className="bg-surface p-4"><dt className="text-muted">Domain rating</dt><dd className="mt-1 font-medium">{d.dr} <span className="font-normal text-muted">(0–100; higher means more sites link to it)</span></dd></div>}
+          {d.traffic != null && <div className="bg-surface p-4"><dt className="text-muted">Estimated monthly visits</dt><dd className="mt-1 font-medium">{d.traffic.toLocaleString("en-US")}</dd></div>}
+          {d.categories.length > 0 && <div className="bg-surface p-4 sm:col-span-2"><dt className="text-muted">Good fit for</dt><dd className="mt-1 font-medium">{d.categories.join(", ")}</dd></div>}
         </dl>
       </section>
 
@@ -66,9 +66,9 @@ export default async function Guide({ params }: Props) {
         {d.eligibility && (<><h2>Who can list?</h2><p>{d.eligibility}</p></>)}
         <h2>How do I submit?</h2>
         <ol>
-          <li>Prepare your listing: name, one-line and longer description, logo, screenshots, pricing and categories. Surfaced writes these for you as a listing kit.</li>
+          <li>Prepare your listing: name, one-line and longer description, logo, screenshots, pricing and categories. Saidlark writes these for you as a listing kit.</li>
           <li>{submit ? <>Open the <a href={submit} target="_blank" rel={EXTERNAL_REL}>submission page</a>{rules ? <> and read the <a href={rules} target="_blank" rel={EXTERNAL_REL}>rules</a></> : null}.</> : "Find the submission page on the site."}</li>
-          <li>Fill in the form, check every field, and submit. The Surfaced browser extension can fill the fields from your kit; you still review and press submit.</li>
+          <li>Fill in the form, check every field, and submit. The Saidlark browser extension can fill the fields from your kit; you still review and press submit.</li>
           <li>Record it in your tracker and check back for approval.</li>
         </ol>
         <h2>Tips</h2>

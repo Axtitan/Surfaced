@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "Surfaced: listing autofill and answer capture",
+  "name": "Saidlark: listing autofill and answer capture",
   "version": "0.2.0",
-  "description": "Fills submission forms with your Surfaced listing kit, and sends an AI answer to your open check. You review everything and press submit yourself.",
+  "description": "Fills submission forms with your Saidlark listing kit, and sends an AI answer to your open check. You review everything and press submit yourself.",
   "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
   "permissions": ["storage", "activeTab", "scripting"],
-  "action": { "default_popup": "popup.html", "default_title": "Surfaced", "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" } },
+  "action": { "default_popup": "popup.html", "default_title": "Saidlark", "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" } },
   "content_scripts": [
     {
       "matches": ["http://localhost:3100/*", "http://127.0.0.1:3100/*"],

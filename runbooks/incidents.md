@@ -20,5 +20,5 @@ security problem is suspected.
 ## If data or keys may have leaked
 
 - Rotate the affected keys at once ([Key rotation](key-rotation.md)).
-- Today Surfaced stores checks in each user's browser, so a server problem can't expose them. Once accounts exist, a leak
+- Today Saidlark stores checks in each user's browser, so a server problem can't expose them. Once accounts exist, a leak
   of personal data has legal deadlines (72 hours to the regulator under GDPR): involve the lawyer the same day.

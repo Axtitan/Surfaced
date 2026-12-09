@@ -13,15 +13,15 @@ function Contact({ kind = "support" }: { kind?: "support" | "security" }) {
   const href = v.startsWith("http") || v.startsWith("mailto:") ? v : `mailto:${v}`;
   return <a href={href}>{v.replace(/^mailto:/, "")}</a>;
 }
-const Operator = () => <>{CONTACT.company || "the operator of Surfaced"}</>;
+const Operator = () => <>{CONTACT.company || "the operator of Saidlark"}</>;
 
 export type LegalDoc = { slug: string; title: string; description: string; body: React.ReactNode };
 
 export const LEGAL: LegalDoc[] = [
   {
-    slug: "privacy", title: "Privacy policy", description: "What Surfaced collects, why, where it's kept and your rights.",
+    slug: "privacy", title: "Privacy policy", description: "What Saidlark collects, why, where it's kept and your rights.",
     body: (<>
-      <p>Surfaced is run by <Operator />. This policy explains what happens to information when you use Surfaced and its free tools. Questions: <Contact />.</p>
+      <p>Saidlark is run by <Operator />. This policy explains what happens to information when you use Saidlark and its free tools. Questions: <Contact />.</p>
       <h2>The short version</h2>
       <ul>
         <li>There are no accounts. Your checks, answers, listing kits and progress are stored <strong>in your browser</strong>, not on our servers.</li>
@@ -44,7 +44,7 @@ export const LEGAL: LegalDoc[] = [
       <p>In free mode you ask ChatGPT, Claude, Gemini or DeepSeek yourself, in your own account, under that provider&apos;s terms and privacy policy. We don&apos;t send them anything.</p>
       <p>Automatic checks, when they are offered, will send your questions (and, for building a profile, your website&apos;s public text) to the AI providers listed on the <Link href="/subprocessors">sub-processors page</Link>. This page will be updated before that is switched on.</p>
       <h2>The browser extension</h2>
-      <p>The optional extension stores your listing kit and any answers you capture in the extension&apos;s own storage on your computer. It only talks to the Surfaced page; it fills forms on directory sites when you click it, and never submits them.</p>
+      <p>The optional extension stores your listing kit and any answers you capture in the extension&apos;s own storage on your computer. It only talks to the Saidlark page; it fills forms on directory sites when you click it, and never submits them.</p>
       <h2>Legal basis</h2>
       <p>Where data protection law such as the UK or EU GDPR applies, we process the data above on the basis of legitimate interests: providing the check you asked for, and keeping the service secure and working.</p>
       <h2>Your rights and choices</h2>
@@ -54,17 +54,17 @@ export const LEGAL: LegalDoc[] = [
         <li>You can ask us about any data we hold (for example in logs), and ask for it to be corrected or deleted, at <Contact />. You can also complain to your data protection authority.</li>
       </ul>
       <h2>Children</h2>
-      <p>Surfaced is a business tool and isn&apos;t meant for children under 16.</p>
+      <p>Saidlark is a business tool and isn&apos;t meant for children under 16.</p>
       <h2>Changes</h2>
       <p>We&apos;ll update this page when what we collect changes, including before accounts or paid plans launch, and change the date at the top.</p>
     </>),
   },
   {
-    slug: "terms", title: "Terms of service", description: "The terms for using Surfaced and its free tools.",
+    slug: "terms", title: "Terms of service", description: "The terms for using Saidlark and its free tools.",
     body: (<>
-      <p>These terms apply when you use Surfaced, run by <Operator />. By using it you agree to them. Contact: <Contact />.</p>
-      <h2>What Surfaced is</h2>
-      <p>Surfaced helps you see whether AI assistants mention a business and suggests places to get listed. It is provided free of charge, as it is, and may change.</p>
+      <p>These terms apply when you use Saidlark, run by <Operator />. By using it you agree to them. Contact: <Contact />.</p>
+      <h2>What Saidlark is</h2>
+      <p>Saidlark helps you see whether AI assistants mention a business and suggests places to get listed. It is provided free of charge, as it is, and may change.</p>
       <h2>Results are samples, not guarantees</h2>
       <ul>
         <li>AI answers vary between runs, accounts, places and dates. A check shows a sample of answers, not a permanent fact.</li>
@@ -78,11 +78,11 @@ export const LEGAL: LegalDoc[] = [
         <li>When you ask AI assistants yourself, you do so under their terms.</li>
       </ul>
       <h2>Not affiliated</h2>
-      <p>Surfaced is independent and is not affiliated with, endorsed by or sponsored by OpenAI, Anthropic, Google, DeepSeek or any listed directory. Their names are used only to describe what Surfaced checks.</p>
+      <p>Saidlark is independent and is not affiliated with, endorsed by or sponsored by OpenAI, Anthropic, Google, DeepSeek or any listed directory. Their names are used only to describe what Saidlark checks.</p>
       <h2>Your data</h2>
       <p>Your checks are stored in your browser. You can export or delete them at any time. See the <Link href="/privacy">privacy policy</Link>.</p>
       <h2>Liability</h2>
-      <p>To the extent the law allows, Surfaced is provided without warranties, and we are not liable for indirect losses or for decisions you make based on its results. Nothing in these terms limits rights you have as a consumer that can&apos;t be limited by law.</p>
+      <p>To the extent the law allows, Saidlark is provided without warranties, and we are not liable for indirect losses or for decisions you make based on its results. Nothing in these terms limits rights you have as a consumer that can&apos;t be limited by law.</p>
       <h2>Paid plans</h2>
       <p>Nothing is for sale yet. Paid plans will come with their own terms, shown before you buy.</p>
       <h2>Changes</h2>
@@ -90,9 +90,9 @@ export const LEGAL: LegalDoc[] = [
     </>),
   },
   {
-    slug: "cookies", title: "Cookie policy", description: "Surfaced sets no cookies. Here's what it stores in your browser instead.",
+    slug: "cookies", title: "Cookie policy", description: "Saidlark sets no cookies. Here's what it stores in your browser instead.",
     body: (<>
-      <p><strong>Surfaced doesn&apos;t set any cookies today</strong>, so there is no cookie banner. Our analytics are cookieless.</p>
+      <p><strong>Saidlark doesn&apos;t set any cookies today</strong>, so there is no cookie banner. Our analytics are cookieless.</p>
       <h2>What is stored in your browser</h2>
       <table>
         <thead><tr><th>Name</th><th>Where</th><th>Purpose</th><th>Type</th></tr></thead>
@@ -108,9 +108,9 @@ export const LEGAL: LegalDoc[] = [
     </>),
   },
   {
-    slug: "acceptable-use", title: "Acceptable use policy", description: "What you may and may not do with Surfaced.",
+    slug: "acceptable-use", title: "Acceptable use policy", description: "What you may and may not do with Saidlark.",
     body: (<>
-      <p>To keep Surfaced useful and fair for everyone, don&apos;t use it to:</p>
+      <p>To keep Saidlark useful and fair for everyone, don&apos;t use it to:</p>
       <ul>
         <li>attack, probe or overload any website, including by pointing the site reader or crawler check at systems you don&apos;t own;</li>
         <li>get around rate limits, run it from scripts or bots, or resell access without permission;</li>
@@ -122,11 +122,11 @@ export const LEGAL: LegalDoc[] = [
     </>),
   },
   {
-    slug: "security", title: "Security", description: "How Surfaced protects the service, and how to report a vulnerability.",
+    slug: "security", title: "Security", description: "How Saidlark protects the service, and how to report a vulnerability.",
     body: (<>
       <h2>Reporting a vulnerability</h2>
       <p>Please report security issues to <Contact kind="security" />. Include steps to reproduce. We&apos;ll acknowledge reports, keep you updated, and credit you if you&apos;d like. Please don&apos;t access other people&apos;s data, degrade the service or run automated scanners against it.</p>
-      <h2>How Surfaced is built</h2>
+      <h2>How Saidlark is built</h2>
       <ul>
         <li><strong>Little to steal:</strong> there are no accounts and your checks stay in your browser.</li>
         <li><strong>Guarded site reader:</strong> requests to the websites you check refuse private and internal network addresses, are pinned to the address that was checked, follow few redirects, and are limited in size and time.</li>
@@ -138,7 +138,7 @@ export const LEGAL: LegalDoc[] = [
     </>),
   },
   {
-    slug: "subprocessors", title: "Sub-processors", description: "The services Surfaced uses to run, and what each one receives.",
+    slug: "subprocessors", title: "Sub-processors", description: "The services Saidlark uses to run, and what each one receives.",
     body: (<>
       <p>These companies process data on our behalf. We&apos;ll update this list before adding one.</p>
       <table>
@@ -155,9 +155,9 @@ export const LEGAL: LegalDoc[] = [
     </>),
   },
   {
-    slug: "refunds", title: "Refund policy", description: "Surfaced's refund policy.",
+    slug: "refunds", title: "Refund policy", description: "Saidlark's refund policy.",
     body: (<>
-      <p>Surfaced is free today and nothing is for sale, so there is nothing to refund.</p>
+      <p>Saidlark is free today and nothing is for sale, so there is nothing to refund.</p>
       <p>When paid plans launch, the planned policy is:</p>
       <ul>
         <li><strong>Subscriptions:</strong> a full refund if you ask within 14 days of your first payment. After that, you can cancel at any time and keep access until the end of the period you paid for.</li>

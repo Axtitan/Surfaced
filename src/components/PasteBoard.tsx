@@ -79,7 +79,7 @@ export default function PasteBoard({ profile, prompts, runs, onRuns }: {
   const unsaved = (key: string, savedText = "") => { const d = drafts[key]; return !!d && !!d.text.trim() && d.text !== savedText; };
 
 
-  // Answers sent from an AI site by the Surfaced extension land here for review (§9.3 capture, interim version).
+  // Answers sent from an AI site by the Saidlark extension land here for review (§9.3 capture, interim version).
   useEffect(() => {
     const request = () => window.postMessage({ source: "surfaced-app", type: "captures-request" }, window.location.origin);
     const on = (e: MessageEvent) => {
@@ -194,10 +194,10 @@ export default function PasteBoard({ profile, prompts, runs, onRuns }: {
           return (
             <button key={a.id} ref={(el) => { tabRefs.current[a.id] = el; }} id={`ai-tab-${a.id}`} role="tab" aria-selected={app === a.id} aria-controls="ai-panel" tabIndex={app === a.id ? 0 : -1} type="button"
               onClick={() => { setApp(a.id); setIndex(Math.max(0, prompts.findIndex((q) => !find(a.id, q)))); }}
-              className={`-mb-px flex shrink-0 items-center gap-2 rounded-t-lg border border-b-0 px-3.5 py-2 text-sm font-medium ${app === a.id ? "border-line bg-white" : "border-transparent text-muted hover:text-ink"}`}>
+              className={`-mb-px flex shrink-0 items-center gap-2 rounded-t-lg border border-b-0 px-3.5 py-2 text-sm font-medium ${app === a.id ? "border-line bg-surface" : "border-transparent text-muted hover:text-ink"}`}>
               {a.name}
               {a.optional && n === 0 ? <span className="text-xs font-normal text-muted">optional</span> :
-              <span className={`rounded-full px-1.5 text-xs ${n === prompts.length ? "bg-emerald-50 text-good" : "bg-[#eef0f4] text-muted"}`} aria-label={`${n} of ${prompts.length} answered`}>{n}/{prompts.length}</span>}
+              <span className={`rounded-full px-1.5 text-xs ${n === prompts.length ? "bg-emerald-50 text-good" : "bg-fill text-muted"}`} aria-label={`${n} of ${prompts.length} answered`}>{n}/{prompts.length}</span>}
             </button>
           );
         })}
@@ -211,8 +211,8 @@ export default function PasteBoard({ profile, prompts, runs, onRuns }: {
               <li key={q}>
                 <button type="button" onClick={() => { setIndex(i); if (window.innerWidth < 768) panel.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
                   aria-current={i === idx ? "true" : undefined}
-                  className={`flex w-full items-start gap-3 border-b border-line px-5 py-3 text-left text-sm ${i === idx ? "bg-paper" : "hover:bg-[#fafafa]"}`}>
-                  <span aria-hidden className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-[11px] font-bold ${!r ? "border border-line text-muted" : r.mentioned ? "bg-good text-white" : "bg-bad text-white"}`}>
+                  className={`flex w-full items-start gap-3 border-b border-line px-5 py-3 text-left text-sm ${i === idx ? "bg-paper" : "hover:bg-paper"}`}>
+                  <span aria-hidden className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-[11px] font-bold ${!r ? "border border-line text-muted" : r.mentioned ? "bg-good text-bg" : "bg-bad text-bg"}`}>
                     {!r ? i + 1 : r.mentioned ? "✓" : "×"}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -233,16 +233,16 @@ export default function PasteBoard({ profile, prompts, runs, onRuns }: {
           </div>
           <ol className="space-y-3 text-sm">
             <li className="flex gap-3">
-              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink text-xs font-bold text-white">1</span>
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink text-xs font-bold text-bg">1</span>
               <div className="min-w-0 flex-1 space-y-2">
                 <button type="button" className="btn btn-primary" onClick={ask}>Ask {meta.name} ↗</button>
                 <p className="text-muted">{meta.tip}{copied && !meta.prefill ? " Copied." : ""}</p>
               </div>
             </li>
             <li className="flex gap-3">
-              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink text-xs font-bold text-white">2</span>
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink text-xs font-bold text-bg">2</span>
               <div className="min-w-0 flex-1 space-y-2">
-                <p className="text-muted">Copy the whole answer (the copy button under it keeps the links) and paste it here. With the Surfaced extension you can send it from the AI&apos;s page instead.</p>
+                <p className="text-muted">Copy the whole answer (the copy button under it keeps the links) and paste it here. With the Saidlark extension you can send it from the AI&apos;s page instead.</p>
                 {fromExtension && <p className="rounded-lg bg-sky-50 px-3 py-2 text-sky-900" role="status">Answer received from the extension. Check it belongs to this question, then save.</p>}
                 <textarea ref={box} className="field min-h-44 font-mono !text-xs leading-relaxed" value={text} onPaste={onPaste}
                   onChange={(e) => { const v = e.target.value; edit(() => (v ? { text: v } : { text: "", links: [] })); }}

@@ -1,4 +1,4 @@
-// Builds the extension for one exact app origin (F-03): `npm run ext:build -- https://surfaced.example`
+// Builds the extension for one exact app origin (F-03): `npm run ext:build -- https://saidlark.example`
 // Writes extension-dist/ (ignored by git). Load that folder in chrome://extensions, or zip it for the Chrome Web Store.
 // Add --with-localhost to keep the development origins as well, and --out=<folder> to write somewhere else.
 import { cp, readFile, rm, writeFile } from "node:fs/promises";

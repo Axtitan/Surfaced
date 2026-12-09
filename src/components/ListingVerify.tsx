@@ -5,7 +5,7 @@ import { EXTERNAL_REL, safeHref } from "@/lib/safe-href";
 import type { LinkKind, ListingCheck, Profile } from "@/lib/types";
 
 /* On-demand listing verification (ARCHITECTURE §9.21): the user pastes the address of a listing they believe is live,
-   and Surfaced reads that one page to confirm it names them and to say how it links to their site. */
+   and Saidlark reads that one page to confirm it names them and to say how it links to their site. */
 
 export type LiveEntry = { url: string; check?: ListingCheck };
 
