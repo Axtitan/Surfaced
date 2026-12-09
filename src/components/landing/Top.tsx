@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { ThemeSwitch } from "../ThemeSwitch";
 import { Logo } from "../ui";
 
 type Audience = "products" | "local";
@@ -50,6 +51,7 @@ export default function Top({ backdrop }: { backdrop?: React.ReactNode }) {
         </nav>
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
           {/* There are no accounts yet, so this opens the app rather than promising a sign-in (F-18). */}
+          <ThemeSwitch className="hidden sm:inline-flex" />
           <Link href="/app" className="hidden px-3 text-sm font-medium sm:inline">Open app</Link>
           <Link href="/app/new" className="btn border border-ink bg-surface/70 !px-5 text-ink backdrop-blur hover:bg-surface">Start free</Link>
         </div>

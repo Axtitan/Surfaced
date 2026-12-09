@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CHANGED, listProjects, type ProjectMeta } from "@/lib/store";
+import { ThemeSwitch } from "./ThemeSwitch";
 import { Logo } from "./ui";
 
 const NAV = [
@@ -56,6 +57,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </>
           )))}
         </div>
+      </div>
+      <div className="flex items-center justify-between px-1.5 text-xs text-muted">
+        <span>Theme</span>
+        <ThemeSwitch />
       </div>
       <div className="rounded-xl bg-surface p-3 text-xs text-muted ring-1 ring-line">
         <span className="font-semibold text-ink">Free plan.</span> Checks are saved in this browser.

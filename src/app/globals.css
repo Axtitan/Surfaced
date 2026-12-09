@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* dark: follows the theme on <html data-theme> (the visitor's choice, or their device setting; see src/lib/theme.ts). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-stix), ui-serif, Georgia, serif;
@@ -24,25 +27,25 @@
 
 /* Light: the editorial direction (white paper, serif headlines, violet accent, the dawn painting). */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #ffffff; --paper: #faf8fa; --surface: #ffffff; --fill: #f2f0f3; --line: #e8e5ea; --strong: #cfcad3;
   --ink: #0b0a0c; --muted: #66626b; --brand: #7050df; --panel: #0b0a0c; --on-panel: #ffffff;
   --good: #0f7a48; --warn: #975a16; --bad: #c2362f;
   --glow: none;
 }
 
-/* Dark: the dark direction (black ground, hairline borders, a cold teal glow round cards). Follows the device setting. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000; --paper: #0a0a0a; --surface: #050505; --fill: #1a1a1a; --line: #222222; --strong: #3a3a3a;
-    --ink: #eeefef; --muted: #9a9a9e; --brand: #8b7cf6; --panel: #111111; --on-panel: #eeefef;
-    --good: #3fb950; --warn: #d29922; --bad: #f85149;
-    --glow: 0 0 24px rgba(21, 37, 43, .7);
-    /* The status tints and notes use Tailwind's palette; these are their dark equivalents. */
-    --color-amber-50: #2a1f08; --color-amber-200: #5a4310; --color-amber-950: #f5d58a;
-    --color-emerald-50: #0d2416; --color-red-50: #2c1110;
-    --color-sky-50: #0b1e2a; --color-sky-100: #10283a; --color-sky-800: #8cc8ee; --color-sky-900: #a9d6f3; --color-sky-950: #cfe7f8;
-  }
+/* Dark: the dark direction (black ground, hairline borders, a cold teal glow round cards). On when the visitor picks
+   Dark, or picks nothing and their device is set to dark. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000; --paper: #0a0a0a; --surface: #050505; --fill: #1a1a1a; --line: #222222; --strong: #3a3a3a;
+  --ink: #eeefef; --muted: #9a9a9e; --brand: #8b7cf6; --panel: #111111; --on-panel: #eeefef;
+  --good: #3fb950; --warn: #d29922; --bad: #f85149;
+  --glow: 0 0 24px rgba(21, 37, 43, .7);
+  /* The status tints and notes use Tailwind's palette; these are their dark equivalents. */
+  --color-amber-50: #2a1f08; --color-amber-200: #5a4310; --color-amber-950: #f5d58a;
+  --color-emerald-50: #0d2416; --color-red-50: #2c1110;
+  --color-sky-50: #0b1e2a; --color-sky-100: #10283a; --color-sky-800: #8cc8ee; --color-sky-900: #a9d6f3; --color-sky-950: #cfe7f8;
 }
 
 html { background: var(--bg); color: var(--color-ink); }
@@ -94,7 +97,7 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 @media print {
   @page { margin: 14mm; }
   /* Always print in the light palette, whatever the screen uses. */
-  :root { --bg: #fff; --paper: #fff; --surface: #fff; --fill: #f2f0f3; --line: #e8e5ea; --strong: #cfcad3; --ink: #0b0a0c; --muted: #66626b; --brand: #7050df; --panel: #0b0a0c; --on-panel: #fff; --good: #0f7a48; --warn: #975a16; --bad: #c2362f; --glow: none; }
+  :root, :root[data-theme] { color-scheme: light; --bg: #fff; --paper: #fff; --surface: #fff; --fill: #f2f0f3; --line: #e8e5ea; --strong: #cfcad3; --ink: #0b0a0c; --muted: #66626b; --brand: #7050df; --panel: #0b0a0c; --on-panel: #fff; --good: #0f7a48; --warn: #975a16; --bad: #c2362f; --glow: none; }
   html, body, main, .bg-paper { background: #fff !important; }
   .print-only { display: block; }
   .no-print, [role="tablist"], nextjs-portal, button, select, input, textarea, form, .btn { display: none !important; }

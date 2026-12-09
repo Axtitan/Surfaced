@@ -98,6 +98,7 @@ export const LEGAL: LegalDoc[] = [
         <thead><tr><th>Name</th><th>Where</th><th>Purpose</th><th>Type</th></tr></thead>
         <tbody>
           <tr><td><code>surfaced:project:*</code>, <code>surfaced:projects</code></td><td>Local storage</td><td>Your saved checks: profile, questions and answers</td><td>Essential (the app&apos;s data)</td></tr>
+          <tr><td><code>surfaced:theme</code></td><td>Local storage</td><td>Light or dark, if you chose one instead of your device&apos;s setting</td><td>Essential</td></tr>
           <tr><td><code>surfaced:*</code> (other keys)</td><td>Local storage</td><td>Submission tracker progress and unsent drafts</td><td>Essential</td></tr>
           <tr><td>Extension storage</td><td>The extension, if installed</td><td>Your listing kit and captured answers</td><td>Essential</td></tr>
         </tbody>
