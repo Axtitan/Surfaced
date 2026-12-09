@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { Logo } from "@/components/ui";
 import { EXTERNAL_REL } from "@/lib/safe-href";
 
@@ -21,6 +22,7 @@ export function SiteHeader() {
           {NAV.map((l) => <Link key={l.href} href={l.href} className="py-1 text-ink/80 hover:text-ink">{l.label}</Link>)}
         </nav>
         <div className="ml-auto flex items-center gap-2 md:ml-0">
+          <ThemeSwitch className="hidden sm:inline-flex" />
           <Link href="/app" className="hidden px-3 text-sm font-medium sm:inline">Open app</Link>
           <Link href="/app/new" className="btn btn-primary !px-5">Start free</Link>
         </div>
@@ -44,6 +46,7 @@ export function SiteFooter() {
           <p>Checks whether AI assistants recommend your business, then gets you listed where they look.</p>
           <p>Not affiliated with OpenAI, Anthropic, Google or DeepSeek.</p>
           <p>Destinations from the <a className="underline" href="https://github.com/alvinunreal/awesome-submitlist" target="_blank" rel={EXTERNAL_REL}>Submitlist</a> catalog (CC0).</p>
+          <ThemeSwitch />
         </div>
         {FOOTER.map((g) => (
           <nav key={g.title} aria-label={g.title}>

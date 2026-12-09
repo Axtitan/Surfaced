@@ -3,6 +3,7 @@ import { Inter, STIX_Two_Text } from "next/font/google";
 import "./globals.css";
 import Tracking from "@/components/Tracking";
 import { BRAND, SITE_URL } from "@/lib/site-url";
+import { THEME_SCRIPT } from "@/lib/theme";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const display = STIX_Two_Text({ subsets: ["latin"], variable: "--font-stix", display: "swap" });
@@ -18,13 +19,17 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "Saidlark: be the answer when buyers ask AI", description },
 };
 
-export const viewport: Viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#000000" }],
-};
+// No themeColor here: THEME_SCRIPT sets the theme-color meta from the visitor's choice, which media queries can't see.
+export const viewport: Viewport = {};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${display.variable}`}>
+    <html lang="en" className={`${sans.variable} ${display.variable}`} suppressHydrationWarning>
+      {/* Sets data-theme before the first paint; suppressHydrationWarning is for that attribute only. */}
+      <head>
+        {/* eslint-disable-next-line react/no-danger -- a fixed string from src/lib/theme.ts; no user input */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-screen">
         <a href="#main" className="skip-link">Skip to content</a>
         {children}

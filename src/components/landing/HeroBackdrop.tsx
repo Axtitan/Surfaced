@@ -13,9 +13,8 @@ export function HeroBackdrop() {
   const { props: rest } = getImageProps({ ...common, src: hero, loading: "eager", fetchPriority: "low" });
   return (
     <div className="absolute inset-0 -z-10">
-      {/* Dark mode has no painting: a black ground with a cold teal glow. The first source stops the download there. */}
+      {/* Dark mode has no painting: a black ground with a cold teal glow. */}
       <picture className="dark:hidden">
-        <source media="(prefers-color-scheme: dark)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
         <source media="(max-width: 640px)" srcSet={mobile} />
         <source media="(min-width: 641px)" srcSet={desktop} />
         {/* eslint-disable-next-line jsx-a11y/alt-text -- alt="" comes from the props above */}

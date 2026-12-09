@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const ENTRIES = [
   { date: "2026-12-09", title: "Surfaced is now Saidlark", items: [
     "New name, same tool. Your saved checks, listing kits and submission progress carry over; there's nothing to do.",
-    "A new look: serif headlines and a violet accent, and a dark mode that follows your device's setting.",
+    "A new look: serif headlines and a violet accent, and a dark mode. It follows your device's setting unless you pick Light or Dark with the theme switch in the header, the footer or the app's sidebar.",
     "The reader is now SaidlarkBot. robots.txt rules written for SurfacedBot are still obeyed.",
   ] },
   { date: "2026-11-19", title: "Fewer false matches", items: [
