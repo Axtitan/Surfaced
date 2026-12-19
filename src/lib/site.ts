@@ -1,3 +1,4 @@
+import { decodeEntities } from "./html-entities";
 import { safeFetch } from "./safe-fetch";
 import type { Check } from "./types";
 
@@ -28,8 +29,7 @@ const AI_BOTS: { token: string; who: string; role: string }[] = [
   { token: "CCBot", who: "Common Crawl (used by many models, including DeepSeek)", role: "training" },
 ];
 
-const decode = (s: string) =>
-  s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+const decode = (s: string) => decodeEntities(s).replace(/\s+/g, " ").trim();
 
 function meta(html: string, key: string) {
   const re = new RegExp(`<meta[^>]+(?:name|property)=["']${key}["'][^>]*>`, "i");

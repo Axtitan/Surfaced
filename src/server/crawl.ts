@@ -1,4 +1,5 @@
 import "server-only";
+import { decodeEntities } from "@/lib/html-entities";
 import { matcher, type Brand } from "@/lib/match";
 import { destinationForUrl } from "@/lib/plan";
 import { FetchRefused, safeFetch, type Fetched } from "@/lib/safe-fetch";
@@ -72,11 +73,10 @@ async function robotsFor(origin: string, deps: CrawlDeps): Promise<string> {
 
 /** Visible text of an HTML page, without scripts, styles and markup. */
 export function pageText(html: string): string {
-  return html
+  const visible = html
     .replace(/<(script|style|noscript|svg|template|head)[\s\S]*?<\/\1>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
-    .replace(/\s+/g, " ");
+    .replace(/<[^>]+>/g, " ");
+  return decodeEntities(visible).replace(/\s+/g, " ");
 }
 
 /** Every link on the page, resolved against its address. */
